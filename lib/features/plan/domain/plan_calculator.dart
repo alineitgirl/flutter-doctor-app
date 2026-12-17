@@ -1,6 +1,6 @@
 import 'checkup_record.dart';
 import 'checkup_rule.dart';
-import 'date_utils.dart';
+import '../../../core/utils/date_utils.dart';
 import 'plan_item.dart';
 import 'plan_status.dart';
 

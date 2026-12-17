@@ -194,4 +194,108 @@ class AppLocalizationsRo extends AppLocalizations {
     });
     return 'Următorul în $_temp0 $year';
   }
+
+  @override
+  String get commonSave => 'Salvează';
+
+  @override
+  String get commonSaveError => 'Nu s-au putut salva modificările';
+
+  @override
+  String get validationRequired => 'Câmp obligatoriu';
+
+  @override
+  String get validationPositiveNumber =>
+      'Introduceți un număr întreg mai mare decât zero';
+
+  @override
+  String medsTakenToday(int taken, int total) {
+    return 'Astăzi luate $taken din $total';
+  }
+
+  @override
+  String get medsToday => 'Astăzi';
+
+  @override
+  String get medsCourses => 'Cure';
+
+  @override
+  String get medsNoDoses => 'Nicio administrare în această zi';
+
+  @override
+  String get medsMark => 'Marchează';
+
+  @override
+  String get medsTakenUndo => 'Luat. Apăsați pentru a anula';
+
+  @override
+  String medsCourseDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days de zile',
+      few: '$days zile',
+      one: '$days zi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medsDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Au rămas $days de zile',
+      few: 'Au rămas $days zile',
+      one: 'A rămas $days zi',
+      zero: 'Cură încheiată',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medsCourseProgressSemantics(int percent) {
+    return 'Cură parcursă: $percent %';
+  }
+
+  @override
+  String get medsAdd => 'Adaugă medicament';
+
+  @override
+  String get medsFieldName => 'Denumire';
+
+  @override
+  String get medsFieldDosage => 'Doză';
+
+  @override
+  String get medsFieldDosageHint => 'De exemplu, 1 comprimat';
+
+  @override
+  String get medsFieldInstruction => 'Indicație';
+
+  @override
+  String get medsFieldInstructionHint => 'De exemplu, după masă';
+
+  @override
+  String get medsFieldTimes => 'Ora administrării';
+
+  @override
+  String get medsAddTime => 'Adaugă ora';
+
+  @override
+  String medsRemoveTime(String time) {
+    return 'Elimină ora $time';
+  }
+
+  @override
+  String get medsTimesRequired => 'Adăugați cel puțin o oră de administrare';
+
+  @override
+  String get medsFieldStart => 'Data începerii';
+
+  @override
+  String get medsFieldDuration => 'Durata curei, zile';
+
+  @override
+  String get medsDurationHint => 'Lăsați gol pentru administrare permanentă';
 }

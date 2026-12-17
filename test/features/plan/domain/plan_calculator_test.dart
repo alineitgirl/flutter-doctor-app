@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:health_app/features/plan/domain/checkup_record.dart';
 import 'package:health_app/features/plan/domain/checkup_rule.dart';
-import 'package:health_app/features/plan/domain/date_utils.dart';
+import 'package:health_app/core/utils/date_utils.dart';
 import 'package:health_app/features/plan/domain/plan_calculator.dart';
 import 'package:health_app/features/plan/domain/plan_status.dart';
 

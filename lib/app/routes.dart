@@ -11,6 +11,7 @@ abstract final class AppRoutes {
   static const scanReview = '/labs/scan/review'; // 09
   static String indicator(String id) => '/labs/indicator/$id'; // 07
   static const meds = '/meds'; // 11
+  static const newMedication = '/meds/new';
   static const profile = '/profile'; // 13
   static const summary = '/profile/summary'; // 12
 }

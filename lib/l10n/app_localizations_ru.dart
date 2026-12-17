@@ -193,4 +193,107 @@ class AppLocalizationsRu extends AppLocalizations {
     });
     return 'Следующий $_temp0 $year';
   }
+
+  @override
+  String get commonSave => 'Сохранить';
+
+  @override
+  String get commonSaveError => 'Не удалось сохранить изменения';
+
+  @override
+  String get validationRequired => 'Обязательное поле';
+
+  @override
+  String get validationPositiveNumber => 'Введите целое число больше нуля';
+
+  @override
+  String medsTakenToday(int taken, int total) {
+    return 'Сегодня принято $taken из $total';
+  }
+
+  @override
+  String get medsToday => 'Сегодня';
+
+  @override
+  String get medsCourses => 'Курсы';
+
+  @override
+  String get medsNoDoses => 'На этот день приёмов нет';
+
+  @override
+  String get medsMark => 'Отметить';
+
+  @override
+  String get medsTakenUndo => 'Принято. Нажмите, чтобы снять отметку';
+
+  @override
+  String medsCourseDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дней',
+      few: '$days дня',
+      one: '$days день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medsDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Осталось $days дней',
+      few: 'Осталось $days дня',
+      one: 'Остался $days день',
+      zero: 'Курс завершён',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medsCourseProgressSemantics(int percent) {
+    return 'Курс пройден: $percent %';
+  }
+
+  @override
+  String get medsAdd => 'Добавить лекарство';
+
+  @override
+  String get medsFieldName => 'Название';
+
+  @override
+  String get medsFieldDosage => 'Дозировка';
+
+  @override
+  String get medsFieldDosageHint => 'Например, 1 таблетка';
+
+  @override
+  String get medsFieldInstruction => 'Указание';
+
+  @override
+  String get medsFieldInstructionHint => 'Например, после еды';
+
+  @override
+  String get medsFieldTimes => 'Время приёма';
+
+  @override
+  String get medsAddTime => 'Добавить время';
+
+  @override
+  String medsRemoveTime(String time) {
+    return 'Удалить время $time';
+  }
+
+  @override
+  String get medsTimesRequired => 'Добавьте хотя бы одно время приёма';
+
+  @override
+  String get medsFieldStart => 'Дата начала';
+
+  @override
+  String get medsFieldDuration => 'Длительность курса, дней';
+
+  @override
+  String get medsDurationHint => 'Оставьте пустым для постоянного приёма';
 }

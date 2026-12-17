@@ -8,6 +8,7 @@ import '../features/auth/presentation/onboarding_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/labs/presentation/indicator_screen.dart';
 import '../features/labs/presentation/labs_screen.dart';
+import '../features/meds/presentation/add_medication_screen.dart';
 import '../features/meds/presentation/meds_screen.dart';
 import '../features/plan/presentation/plan_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
@@ -104,6 +105,13 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: AppRoutes.meds,
                 builder: (context, state) => const MedsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (context, state) => const AddMedicationScreen(),
+                  ),
+                ],
               ),
             ],
           ),

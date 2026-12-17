@@ -6,6 +6,7 @@ import '../../../app/routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../core/widgets/care_index_ring.dart';
+import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/gradient_header.dart';
 import '../../../l10n/app_localizations.dart';
@@ -28,7 +29,7 @@ class PlanScreen extends ConsumerWidget {
         data: (plan) => _PlanContent(plan: plan),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) =>
-            _ErrorView(onRetry: () => ref.invalidate(planOverviewProvider)),
+            ErrorView(onRetry: () => ref.invalidate(planOverviewProvider)),
       ),
     );
   }
@@ -271,28 +272,6 @@ class _SectionTitle extends StatelessWidget {
             color: context.tokens.textSecondary,
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _ErrorView extends StatelessWidget {
-  const _ErrorView({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 12,
-        children: [
-          Text(l10n.commonLoadError),
-          FilledButton(onPressed: onRetry, child: Text(l10n.commonRetry)),
-        ],
       ),
     );
   }

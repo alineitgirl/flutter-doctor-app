@@ -18,3 +18,7 @@ int fullMonthsBetween(DateTime from, DateTime to) {
   if (to.day < from.day) months--;
   return months < 0 ? 0 : months;
 }
+
+/// Целых дней между датами (по календарю, без учёта времени).
+int daysBetween(DateTime from, DateTime to) =>
+    dateOnly(to).difference(dateOnly(from)).inDays;

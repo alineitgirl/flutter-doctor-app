@@ -93,5 +93,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "commonSave": "Сохранить",
+  "commonSaveError": "Не удалось сохранить изменения",
+  "validationRequired": "Обязательное поле",
+  "validationPositiveNumber": "Введите целое число больше нуля",
+  "medsTakenToday": "Сегодня принято {taken} из {total}",
+  "@medsTakenToday": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "medsToday": "Сегодня",
+  "medsCourses": "Курсы",
+  "medsNoDoses": "На этот день приёмов нет",
+  "medsMark": "Отметить",
+  "medsTakenUndo": "Принято. Нажмите, чтобы снять отметку",
+  "medsCourseDays": "{days, plural, one{{days} день} few{{days} дня} other{{days} дней}}",
+  "@medsCourseDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "medsDaysLeft": "{days, plural, =0{Курс завершён} one{Остался {days} день} few{Осталось {days} дня} other{Осталось {days} дней}}",
+  "@medsDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "medsCourseProgressSemantics": "Курс пройден: {percent} %",
+  "@medsCourseProgressSemantics": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "medsAdd": "Добавить лекарство",
+  "medsFieldName": "Название",
+  "medsFieldDosage": "Дозировка",
+  "medsFieldDosageHint": "Например, 1 таблетка",
+  "medsFieldInstruction": "Указание",
+  "medsFieldInstructionHint": "Например, после еды",
+  "medsFieldTimes": "Время приёма",
+  "medsAddTime": "Добавить время",
+  "medsRemoveTime": "Удалить время {time}",
+  "@medsRemoveTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medsTimesRequired": "Добавьте хотя бы одно время приёма",
+  "medsFieldStart": "Дата начала",
+  "medsFieldDuration": "Длительность курса, дней",
+  "medsDurationHint": "Оставьте пустым для постоянного приёма"
 }

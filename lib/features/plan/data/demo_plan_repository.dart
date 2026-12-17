@@ -1,6 +1,6 @@
 import '../domain/checkup_record.dart';
 import '../domain/checkup_rule.dart';
-import '../domain/date_utils.dart';
+import '../../../core/utils/date_utils.dart';
 import '../domain/plan_repository.dart';
 
 /// Демо-данные до подключения Supabase. Даты визитов считаются от текущей

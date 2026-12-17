@@ -325,6 +325,162 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Следующий {month, select, m1{в январе} m2{в феврале} m3{в марте} m4{в апреле} m5{в мае} m6{в июне} m7{в июле} m8{в августе} m9{в сентябре} m10{в октябре} m11{в ноябре} m12{в декабре} other{}} {year}'**
   String planNextIn(String month, String year);
+
+  /// No description provided for @commonSave.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить'**
+  String get commonSave;
+
+  /// No description provided for @commonSaveError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить изменения'**
+  String get commonSaveError;
+
+  /// No description provided for @validationRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обязательное поле'**
+  String get validationRequired;
+
+  /// No description provided for @validationPositiveNumber.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите целое число больше нуля'**
+  String get validationPositiveNumber;
+
+  /// No description provided for @medsTakenToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня принято {taken} из {total}'**
+  String medsTakenToday(int taken, int total);
+
+  /// No description provided for @medsToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня'**
+  String get medsToday;
+
+  /// No description provided for @medsCourses.
+  ///
+  /// In ru, this message translates to:
+  /// **'Курсы'**
+  String get medsCourses;
+
+  /// No description provided for @medsNoDoses.
+  ///
+  /// In ru, this message translates to:
+  /// **'На этот день приёмов нет'**
+  String get medsNoDoses;
+
+  /// No description provided for @medsMark.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отметить'**
+  String get medsMark;
+
+  /// No description provided for @medsTakenUndo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Принято. Нажмите, чтобы снять отметку'**
+  String get medsTakenUndo;
+
+  /// No description provided for @medsCourseDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'{days, plural, one{{days} день} few{{days} дня} other{{days} дней}}'**
+  String medsCourseDays(int days);
+
+  /// No description provided for @medsDaysLeft.
+  ///
+  /// In ru, this message translates to:
+  /// **'{days, plural, =0{Курс завершён} one{Остался {days} день} few{Осталось {days} дня} other{Осталось {days} дней}}'**
+  String medsDaysLeft(int days);
+
+  /// No description provided for @medsCourseProgressSemantics.
+  ///
+  /// In ru, this message translates to:
+  /// **'Курс пройден: {percent} %'**
+  String medsCourseProgressSemantics(int percent);
+
+  /// No description provided for @medsAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить лекарство'**
+  String get medsAdd;
+
+  /// No description provided for @medsFieldName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Название'**
+  String get medsFieldName;
+
+  /// No description provided for @medsFieldDosage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дозировка'**
+  String get medsFieldDosage;
+
+  /// No description provided for @medsFieldDosageHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например, 1 таблетка'**
+  String get medsFieldDosageHint;
+
+  /// No description provided for @medsFieldInstruction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Указание'**
+  String get medsFieldInstruction;
+
+  /// No description provided for @medsFieldInstructionHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например, после еды'**
+  String get medsFieldInstructionHint;
+
+  /// No description provided for @medsFieldTimes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время приёма'**
+  String get medsFieldTimes;
+
+  /// No description provided for @medsAddTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить время'**
+  String get medsAddTime;
+
+  /// No description provided for @medsRemoveTime.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить время {time}'**
+  String medsRemoveTime(String time);
+
+  /// No description provided for @medsTimesRequired.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавьте хотя бы одно время приёма'**
+  String get medsTimesRequired;
+
+  /// No description provided for @medsFieldStart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата начала'**
+  String get medsFieldStart;
+
+  /// No description provided for @medsFieldDuration.
+  ///
+  /// In ru, this message translates to:
+  /// **'Длительность курса, дней'**
+  String get medsFieldDuration;
+
+  /// No description provided for @medsDurationHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Оставьте пустым для постоянного приёма'**
+  String get medsDurationHint;
 }
 
 class _AppLocalizationsDelegate
