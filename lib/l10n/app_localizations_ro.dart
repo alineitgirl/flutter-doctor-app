@@ -447,4 +447,125 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get visitNotFound => 'Vizita nu a fost găsită';
+
+  @override
+  String get labsSubtitle => 'Dinamica indicatorilor dvs.';
+
+  @override
+  String get labsScanPrompt => 'Fotografiați buletinul de analize';
+
+  @override
+  String get labsScan => 'Scanează';
+
+  @override
+  String get labsIndicators => 'Indicatori';
+
+  @override
+  String get labsLatestReport => 'Ultimul buletin';
+
+  @override
+  String labsReportMeta(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de indicatori',
+      few: '$count indicatori',
+      one: '$count indicator',
+    );
+    return '$date · $_temp0';
+  }
+
+  @override
+  String labsOutOfRange(int count) {
+    return '$count în afara normei';
+  }
+
+  @override
+  String get labsAllNormal => 'Totul în normă';
+
+  @override
+  String get labsEmpty =>
+      'Încă nu sunt rezultate. Scanați un buletin sau adăugați o valoare pe ecranul indicatorului.';
+
+  @override
+  String get rangeNormal => 'În regulă';
+
+  @override
+  String get rangeLow => 'Sub normă';
+
+  @override
+  String get rangeHigh => 'Peste normă';
+
+  @override
+  String rangeBoth(String low, String high) {
+    return 'norma $low–$high';
+  }
+
+  @override
+  String rangeUpTo(String high) {
+    return 'norma până la $high';
+  }
+
+  @override
+  String rangeFrom(String low) {
+    return 'norma de la $low';
+  }
+
+  @override
+  String indicatorLatest(String date) {
+    return 'Ultima · $date';
+  }
+
+  @override
+  String get indicatorPeriod => 'Perioada';
+
+  @override
+  String get labPeriod3m => '3 luni';
+
+  @override
+  String get labPeriod6m => '6 luni';
+
+  @override
+  String get labPeriodYear => 'An';
+
+  @override
+  String get labPeriodAll => 'Tot';
+
+  @override
+  String get indicatorNoData => 'Nu sunt valori pentru această perioadă';
+
+  @override
+  String get indicatorHintLow =>
+      'Valoarea este sub referință. Arătați dinamica medicului: nu este un diagnostic, ci un motiv de discuție.';
+
+  @override
+  String get indicatorHintHigh =>
+      'Valoarea este peste referință. Arătați dinamica medicului: nu este un diagnostic, ci un motiv de discuție.';
+
+  @override
+  String get indicatorAddValue => 'Adaugă valoare';
+
+  @override
+  String indicatorFieldValue(String unit) {
+    return 'Valoare, $unit';
+  }
+
+  @override
+  String get indicatorFieldDate => 'Data analizei';
+
+  @override
+  String indicatorChartLabel(
+    String name,
+    String first,
+    String last,
+    String unit,
+  ) {
+    return 'Grafic: $name, de la $first la $last $unit';
+  }
+
+  @override
+  String get indicatorNotFound => 'Indicatorul nu a fost găsit';
+
+  @override
+  String get validationNumber => 'Introduceți un număr mai mare decât zero';
 }

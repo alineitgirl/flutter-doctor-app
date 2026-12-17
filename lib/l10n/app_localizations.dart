@@ -697,6 +697,191 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Визит не найден'**
   String get visitNotFound;
+
+  /// No description provided for @labsSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Динамика ваших показателей'**
+  String get labsSubtitle;
+
+  /// No description provided for @labsScanPrompt.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сфотографируйте бланк анализов'**
+  String get labsScanPrompt;
+
+  /// No description provided for @labsScan.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сканировать'**
+  String get labsScan;
+
+  /// No description provided for @labsIndicators.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показатели'**
+  String get labsIndicators;
+
+  /// No description provided for @labsLatestReport.
+  ///
+  /// In ru, this message translates to:
+  /// **'Последний бланк'**
+  String get labsLatestReport;
+
+  /// No description provided for @labsReportMeta.
+  ///
+  /// In ru, this message translates to:
+  /// **'{date} · {count, plural, one{{count} показатель} few{{count} показателя} other{{count} показателей}}'**
+  String labsReportMeta(String date, int count);
+
+  /// No description provided for @labsOutOfRange.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count} вне нормы'**
+  String labsOutOfRange(int count);
+
+  /// No description provided for @labsAllNormal.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всё в норме'**
+  String get labsAllNormal;
+
+  /// No description provided for @labsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Результатов пока нет. Отсканируйте бланк или добавьте значение на экране показателя.'**
+  String get labsEmpty;
+
+  /// No description provided for @rangeNormal.
+  ///
+  /// In ru, this message translates to:
+  /// **'В порядке'**
+  String get rangeNormal;
+
+  /// No description provided for @rangeLow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ниже нормы'**
+  String get rangeLow;
+
+  /// No description provided for @rangeHigh.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выше нормы'**
+  String get rangeHigh;
+
+  /// No description provided for @rangeBoth.
+  ///
+  /// In ru, this message translates to:
+  /// **'норма {low}–{high}'**
+  String rangeBoth(String low, String high);
+
+  /// No description provided for @rangeUpTo.
+  ///
+  /// In ru, this message translates to:
+  /// **'норма до {high}'**
+  String rangeUpTo(String high);
+
+  /// No description provided for @rangeFrom.
+  ///
+  /// In ru, this message translates to:
+  /// **'норма от {low}'**
+  String rangeFrom(String low);
+
+  /// No description provided for @indicatorLatest.
+  ///
+  /// In ru, this message translates to:
+  /// **'Последнее · {date}'**
+  String indicatorLatest(String date);
+
+  /// No description provided for @indicatorPeriod.
+  ///
+  /// In ru, this message translates to:
+  /// **'Период'**
+  String get indicatorPeriod;
+
+  /// No description provided for @labPeriod3m.
+  ///
+  /// In ru, this message translates to:
+  /// **'3 мес'**
+  String get labPeriod3m;
+
+  /// No description provided for @labPeriod6m.
+  ///
+  /// In ru, this message translates to:
+  /// **'6 мес'**
+  String get labPeriod6m;
+
+  /// No description provided for @labPeriodYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'Год'**
+  String get labPeriodYear;
+
+  /// No description provided for @labPeriodAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Всё'**
+  String get labPeriodAll;
+
+  /// No description provided for @indicatorNoData.
+  ///
+  /// In ru, this message translates to:
+  /// **'За этот период значений нет'**
+  String get indicatorNoData;
+
+  /// No description provided for @indicatorHintLow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Значение ниже референса. Покажите динамику врачу: это не диагноз, а повод обсудить.'**
+  String get indicatorHintLow;
+
+  /// No description provided for @indicatorHintHigh.
+  ///
+  /// In ru, this message translates to:
+  /// **'Значение выше референса. Покажите динамику врачу: это не диагноз, а повод обсудить.'**
+  String get indicatorHintHigh;
+
+  /// No description provided for @indicatorAddValue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить значение'**
+  String get indicatorAddValue;
+
+  /// No description provided for @indicatorFieldValue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Значение, {unit}'**
+  String indicatorFieldValue(String unit);
+
+  /// No description provided for @indicatorFieldDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата анализа'**
+  String get indicatorFieldDate;
+
+  /// No description provided for @indicatorChartLabel.
+  ///
+  /// In ru, this message translates to:
+  /// **'График: {name}, от {first} до {last} {unit}'**
+  String indicatorChartLabel(
+    String name,
+    String first,
+    String last,
+    String unit,
+  );
+
+  /// No description provided for @indicatorNotFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показатель не найден'**
+  String get indicatorNotFound;
+
+  /// No description provided for @validationNumber.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите число больше нуля'**
+  String get validationNumber;
 }
 
 class _AppLocalizationsDelegate

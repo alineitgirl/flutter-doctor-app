@@ -241,5 +241,106 @@
   "visitDelete": "Удалить визит",
   "visitDeleteConfirm": "Удалить этот визит? План осмотров будет пересчитан.",
   "visitDeleteAction": "Удалить",
-  "visitNotFound": "Визит не найден"
+  "visitNotFound": "Визит не найден",
+  "labsSubtitle": "Динамика ваших показателей",
+  "labsScanPrompt": "Сфотографируйте бланк анализов",
+  "labsScan": "Сканировать",
+  "labsIndicators": "Показатели",
+  "labsLatestReport": "Последний бланк",
+  "labsReportMeta": "{date} · {count, plural, one{{count} показатель} few{{count} показателя} other{{count} показателей}}",
+  "@labsReportMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "labsOutOfRange": "{count} вне нормы",
+  "@labsOutOfRange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "labsAllNormal": "Всё в норме",
+  "labsEmpty": "Результатов пока нет. Отсканируйте бланк или добавьте значение на экране показателя.",
+  "rangeNormal": "В порядке",
+  "rangeLow": "Ниже нормы",
+  "rangeHigh": "Выше нормы",
+  "rangeBoth": "норма {low}–{high}",
+  "@rangeBoth": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeUpTo": "норма до {high}",
+  "@rangeUpTo": {
+    "placeholders": {
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeFrom": "норма от {low}",
+  "@rangeFrom": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "indicatorLatest": "Последнее · {date}",
+  "@indicatorLatest": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "indicatorPeriod": "Период",
+  "labPeriod3m": "3 мес",
+  "labPeriod6m": "6 мес",
+  "labPeriodYear": "Год",
+  "labPeriodAll": "Всё",
+  "indicatorNoData": "За этот период значений нет",
+  "indicatorHintLow": "Значение ниже референса. Покажите динамику врачу: это не диагноз, а повод обсудить.",
+  "indicatorHintHigh": "Значение выше референса. Покажите динамику врачу: это не диагноз, а повод обсудить.",
+  "indicatorAddValue": "Добавить значение",
+  "indicatorFieldValue": "Значение, {unit}",
+  "@indicatorFieldValue": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "indicatorFieldDate": "Дата анализа",
+  "indicatorChartLabel": "График: {name}, от {first} до {last} {unit}",
+  "@indicatorChartLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "indicatorNotFound": "Показатель не найден",
+  "validationNumber": "Введите число больше нуля"
 }

@@ -9,7 +9,9 @@ import '../../../app/theme/app_tokens.dart';
 import '../../../core/providers/clock_provider.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/glass_top_bar.dart';
 import '../../../core/widgets/gradient_fab.dart';
+import '../../../core/widgets/pill_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/visit.dart';
 import '../domain/visits_calculator.dart';
@@ -30,7 +32,10 @@ class VisitsScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _TopBar(title: l10n.screenVisits),
+            GlassTopBar(
+              title: l10n.screenVisits,
+              fallbackLocation: AppRoutes.plan,
+            ),
             Expanded(
               child: visits.when(
                 data: (list) => _VisitsList(visits: list),
@@ -51,79 +56,6 @@ class VisitsScreen extends ConsumerWidget {
               bottomInset: GradientFab.navInset(context),
             )
           : null,
-    );
-  }
-}
-
-class _TopBar extends StatelessWidget {
-  const _TopBar({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-      child: Row(
-        spacing: 10,
-        children: [
-          Tooltip(
-            message: l10n.commonBack,
-            child: Semantics(
-              button: true,
-              label: l10n.commonBack,
-              excludeSemantics: true,
-              child: Material(
-                type: MaterialType.transparency,
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: () => context.canPop()
-                      ? context.pop()
-                      : context.go(AppRoutes.plan),
-                  child: Ink(
-                    width: 46,
-                    height: 46,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white.withValues(alpha: 0.78),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.92),
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.shadow.withValues(alpha: 0.11),
-                          blurRadius: 34,
-                          offset: const Offset(0, 14),
-                        ),
-                      ],
-                    ),
-                    child: const Icon(
-                      Icons.chevron_left_rounded,
-                      size: 28,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.2,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -332,9 +264,14 @@ class _TimelineEntry extends StatelessWidget {
                                 ),
                               ),
                             if (visit.attachments.isNotEmpty)
-                              _AttachmentsBadge(
+                              PillBadge(
+                                icon: Icons.attach_file_rounded,
                                 text: l10n.visitsAttachments(
                                   visit.attachments.length,
+                                ),
+                                colors: const StatusColors(
+                                  background: AppColors.linkSoft,
+                                  foreground: AppColors.link,
                                 ),
                               ),
                           ],
@@ -404,42 +341,6 @@ class _DateBadge extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _AttachmentsBadge extends StatelessWidget {
-  const _AttachmentsBadge({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-      decoration: BoxDecoration(
-        color: AppColors.linkSoft,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 4,
-        children: [
-          const Icon(
-            Icons.attach_file_rounded,
-            size: 13,
-            color: AppColors.link,
-          ),
-          Text(
-            text,
-            style: const TextStyle(
-              color: AppColors.link,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
       ),
     );
   }

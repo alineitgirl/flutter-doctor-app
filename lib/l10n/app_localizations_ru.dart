@@ -444,4 +444,125 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get visitNotFound => 'Визит не найден';
+
+  @override
+  String get labsSubtitle => 'Динамика ваших показателей';
+
+  @override
+  String get labsScanPrompt => 'Сфотографируйте бланк анализов';
+
+  @override
+  String get labsScan => 'Сканировать';
+
+  @override
+  String get labsIndicators => 'Показатели';
+
+  @override
+  String get labsLatestReport => 'Последний бланк';
+
+  @override
+  String labsReportMeta(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count показателей',
+      few: '$count показателя',
+      one: '$count показатель',
+    );
+    return '$date · $_temp0';
+  }
+
+  @override
+  String labsOutOfRange(int count) {
+    return '$count вне нормы';
+  }
+
+  @override
+  String get labsAllNormal => 'Всё в норме';
+
+  @override
+  String get labsEmpty =>
+      'Результатов пока нет. Отсканируйте бланк или добавьте значение на экране показателя.';
+
+  @override
+  String get rangeNormal => 'В порядке';
+
+  @override
+  String get rangeLow => 'Ниже нормы';
+
+  @override
+  String get rangeHigh => 'Выше нормы';
+
+  @override
+  String rangeBoth(String low, String high) {
+    return 'норма $low–$high';
+  }
+
+  @override
+  String rangeUpTo(String high) {
+    return 'норма до $high';
+  }
+
+  @override
+  String rangeFrom(String low) {
+    return 'норма от $low';
+  }
+
+  @override
+  String indicatorLatest(String date) {
+    return 'Последнее · $date';
+  }
+
+  @override
+  String get indicatorPeriod => 'Период';
+
+  @override
+  String get labPeriod3m => '3 мес';
+
+  @override
+  String get labPeriod6m => '6 мес';
+
+  @override
+  String get labPeriodYear => 'Год';
+
+  @override
+  String get labPeriodAll => 'Всё';
+
+  @override
+  String get indicatorNoData => 'За этот период значений нет';
+
+  @override
+  String get indicatorHintLow =>
+      'Значение ниже референса. Покажите динамику врачу: это не диагноз, а повод обсудить.';
+
+  @override
+  String get indicatorHintHigh =>
+      'Значение выше референса. Покажите динамику врачу: это не диагноз, а повод обсудить.';
+
+  @override
+  String get indicatorAddValue => 'Добавить значение';
+
+  @override
+  String indicatorFieldValue(String unit) {
+    return 'Значение, $unit';
+  }
+
+  @override
+  String get indicatorFieldDate => 'Дата анализа';
+
+  @override
+  String indicatorChartLabel(
+    String name,
+    String first,
+    String last,
+    String unit,
+  ) {
+    return 'График: $name, от $first до $last $unit';
+  }
+
+  @override
+  String get indicatorNotFound => 'Показатель не найден';
+
+  @override
+  String get validationNumber => 'Введите число больше нуля';
 }

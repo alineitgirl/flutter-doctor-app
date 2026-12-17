@@ -10,6 +10,9 @@ abstract final class AppColors {
   /// Светлая подложка под ссылочные бейджи («2 файла»).
   static const linkSoft = Color(0xFFE4EDFE);
 
+  /// Линии сетки графиков.
+  static const chartGrid = Color(0xFFD9E3F5);
+
   /// Линия ленты в журнале визитов.
   static const timeline = Color(0xFF8FB0EA);
 
