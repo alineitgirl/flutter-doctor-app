@@ -157,5 +157,42 @@
   "medsTimesRequired": "Добавьте хотя бы одно время приёма",
   "medsFieldStart": "Дата начала",
   "medsFieldDuration": "Длительность курса, дней",
-  "medsDurationHint": "Оставьте пустым для постоянного приёма"
+  "medsDurationHint": "Оставьте пустым для постоянного приёма",
+  "homeGreetingMorning": "Доброе утро",
+  "homeGreetingDay": "Добрый день",
+  "homeGreetingEvening": "Добрый вечер",
+  "homeGreetingNight": "Доброй ночи",
+  "homeTitle": "Ваше здоровье",
+  "homeCareIndex": "Индекс заботы",
+  "homePlanOkOf": "{ok} из {total, plural, one{{total} пункта} other{{total} пунктов}} плана в порядке",
+  "@homePlanOkOf": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeOpenPlan": "Открыть план",
+  "homeAttention": "Требует внимания",
+  "homeSeeAll": "Все",
+  "homeNextDose": "Следующий приём",
+  "homeDoseToday": "Сегодня в {time}",
+  "@homeDoseToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDoseTomorrow": "Завтра в {time}",
+  "@homeDoseTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

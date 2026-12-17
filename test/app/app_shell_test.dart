@@ -14,7 +14,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Главная'), findsWidgets);
-    expect(find.text('Экран в разработке'), findsOneWidget);
+    expect(find.text('Ваше здоровье'), findsOneWidget);
 
     await tester.tap(find.bySemanticsLabel('План'));
     await tester.pumpAndSettle();

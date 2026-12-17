@@ -8,9 +8,12 @@ import 'status_badge.dart';
 
 /// Строка пункта плана: иконка, название, подпись и бейдж статуса.
 class PlanItemTile extends StatelessWidget {
-  const PlanItemTile({super.key, required this.item});
+  const PlanItemTile({super.key, required this.item, this.compact = false});
 
   final PlanItem item;
+
+  /// Короткая подпись без периодичности (для Главной).
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +53,11 @@ class PlanItemTile extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    planItemSubtitle(AppLocalizations.of(context), item),
+                    planItemSubtitle(
+                      AppLocalizations.of(context),
+                      item,
+                      compact: compact,
+                    ),
                     style: TextStyle(fontSize: 13, color: tokens.textSecondary),
                   ),
                 ],

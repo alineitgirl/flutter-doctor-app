@@ -63,5 +63,18 @@
   "medsTimesRequired": "Adăugați cel puțin o oră de administrare",
   "medsFieldStart": "Data începerii",
   "medsFieldDuration": "Durata curei, zile",
-  "medsDurationHint": "Lăsați gol pentru administrare permanentă"
+  "medsDurationHint": "Lăsați gol pentru administrare permanentă",
+  "homeGreetingMorning": "Bună dimineața",
+  "homeGreetingDay": "Bună ziua",
+  "homeGreetingEvening": "Bună seara",
+  "homeGreetingNight": "Noapte bună",
+  "homeTitle": "Sănătatea dvs.",
+  "homeCareIndex": "Indicele de grijă",
+  "homePlanOkOf": "{ok} din {total, plural, one{{total} punct} few{{total} puncte} other{{total} de puncte}} ale planului în regulă",
+  "homeOpenPlan": "Deschide planul",
+  "homeAttention": "Necesită atenție",
+  "homeSeeAll": "Toate",
+  "homeNextDose": "Următoarea administrare",
+  "homeDoseToday": "Astăzi la {time}",
+  "homeDoseTomorrow": "Mâine la {time}"
 }

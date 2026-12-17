@@ -41,7 +41,13 @@ IconData checkupIcon(String iconKey) => switch (iconKey) {
 };
 
 /// Подпись под названием пункта: когда был визит / когда следующий.
-String planItemSubtitle(AppLocalizations l10n, PlanItem item) {
+///
+/// [compact] — без периодичности осмотра (для Главной).
+String planItemSubtitle(
+  AppLocalizations l10n,
+  PlanItem item, {
+  bool compact = false,
+}) {
   final interval = switch (item.rule.intervalMonths) {
     12 => l10n.planEveryYear,
     6 => l10n.planEveryHalfYear,
@@ -53,7 +59,7 @@ String planItemSubtitle(AppLocalizations l10n, PlanItem item) {
       final when = item.monthsSinceLast == null
           ? l10n.planNoVisits
           : l10n.planLastVisitMonthsAgo(item.monthsSinceLast!);
-      return '$when · $interval';
+      return compact ? when : '$when · $interval';
     case PlanStatus.soon:
       final days = item.daysUntilDue!;
       final when = switch (days) {
@@ -61,7 +67,7 @@ String planItemSubtitle(AppLocalizations l10n, PlanItem item) {
         < 14 => l10n.planDueInDays(days),
         _ => l10n.planDueInWeeks(days ~/ 7),
       };
-      return '$when · $interval';
+      return compact ? when : '$when · $interval';
     case PlanStatus.ok:
       final due = item.nextDue!;
       return l10n.planNextIn('m${due.month}', '${due.year}');

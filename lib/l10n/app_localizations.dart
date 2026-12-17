@@ -481,6 +481,84 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Оставьте пустым для постоянного приёма'**
   String get medsDurationHint;
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доброе утро'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добрый день'**
+  String get homeGreetingDay;
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добрый вечер'**
+  String get homeGreetingEvening;
+
+  /// No description provided for @homeGreetingNight.
+  ///
+  /// In ru, this message translates to:
+  /// **'Доброй ночи'**
+  String get homeGreetingNight;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ваше здоровье'**
+  String get homeTitle;
+
+  /// No description provided for @homeCareIndex.
+  ///
+  /// In ru, this message translates to:
+  /// **'Индекс заботы'**
+  String get homeCareIndex;
+
+  /// No description provided for @homePlanOkOf.
+  ///
+  /// In ru, this message translates to:
+  /// **'{ok} из {total, plural, one{{total} пункта} other{{total} пунктов}} плана в порядке'**
+  String homePlanOkOf(int ok, int total);
+
+  /// No description provided for @homeOpenPlan.
+  ///
+  /// In ru, this message translates to:
+  /// **'Открыть план'**
+  String get homeOpenPlan;
+
+  /// No description provided for @homeAttention.
+  ///
+  /// In ru, this message translates to:
+  /// **'Требует внимания'**
+  String get homeAttention;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeNextDose.
+  ///
+  /// In ru, this message translates to:
+  /// **'Следующий приём'**
+  String get homeNextDose;
+
+  /// No description provided for @homeDoseToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня в {time}'**
+  String homeDoseToday(String time);
+
+  /// No description provided for @homeDoseTomorrow.
+  ///
+  /// In ru, this message translates to:
+  /// **'Завтра в {time}'**
+  String homeDoseTomorrow(String time);
 }
 
 class _AppLocalizationsDelegate

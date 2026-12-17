@@ -296,4 +296,55 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get medsDurationHint => 'Оставьте пустым для постоянного приёма';
+
+  @override
+  String get homeGreetingMorning => 'Доброе утро';
+
+  @override
+  String get homeGreetingDay => 'Добрый день';
+
+  @override
+  String get homeGreetingEvening => 'Добрый вечер';
+
+  @override
+  String get homeGreetingNight => 'Доброй ночи';
+
+  @override
+  String get homeTitle => 'Ваше здоровье';
+
+  @override
+  String get homeCareIndex => 'Индекс заботы';
+
+  @override
+  String homePlanOkOf(int ok, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total пунктов',
+      one: '$total пункта',
+    );
+    return '$ok из $_temp0 плана в порядке';
+  }
+
+  @override
+  String get homeOpenPlan => 'Открыть план';
+
+  @override
+  String get homeAttention => 'Требует внимания';
+
+  @override
+  String get homeSeeAll => 'Все';
+
+  @override
+  String get homeNextDose => 'Следующий приём';
+
+  @override
+  String homeDoseToday(String time) {
+    return 'Сегодня в $time';
+  }
+
+  @override
+  String homeDoseTomorrow(String time) {
+    return 'Завтра в $time';
+  }
 }

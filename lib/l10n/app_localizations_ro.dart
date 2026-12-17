@@ -298,4 +298,56 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get medsDurationHint => 'Lăsați gol pentru administrare permanentă';
+
+  @override
+  String get homeGreetingMorning => 'Bună dimineața';
+
+  @override
+  String get homeGreetingDay => 'Bună ziua';
+
+  @override
+  String get homeGreetingEvening => 'Bună seara';
+
+  @override
+  String get homeGreetingNight => 'Noapte bună';
+
+  @override
+  String get homeTitle => 'Sănătatea dvs.';
+
+  @override
+  String get homeCareIndex => 'Indicele de grijă';
+
+  @override
+  String homePlanOkOf(int ok, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total de puncte',
+      few: '$total puncte',
+      one: '$total punct',
+    );
+    return '$ok din $_temp0 ale planului în regulă';
+  }
+
+  @override
+  String get homeOpenPlan => 'Deschide planul';
+
+  @override
+  String get homeAttention => 'Necesită atenție';
+
+  @override
+  String get homeSeeAll => 'Toate';
+
+  @override
+  String get homeNextDose => 'Următoarea administrare';
+
+  @override
+  String homeDoseToday(String time) {
+    return 'Astăzi la $time';
+  }
+
+  @override
+  String homeDoseTomorrow(String time) {
+    return 'Mâine la $time';
+  }
 }
