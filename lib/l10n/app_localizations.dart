@@ -559,6 +559,144 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Завтра в {time}'**
   String homeDoseTomorrow(String time);
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отмена'**
+  String get commonCancel;
+
+  /// No description provided for @commonBack.
+  ///
+  /// In ru, this message translates to:
+  /// **'Назад'**
+  String get commonBack;
+
+  /// No description provided for @visitsPerYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{визит за год} few{визита за год} other{визитов за год}}'**
+  String visitsPerYear(int count);
+
+  /// No description provided for @visitsWithDocuments.
+  ///
+  /// In ru, this message translates to:
+  /// **'с документами'**
+  String get visitsWithDocuments;
+
+  /// No description provided for @visitsAttachments.
+  ///
+  /// In ru, this message translates to:
+  /// **'{count, plural, one{{count} файл} few{{count} файла} other{{count} файлов}}'**
+  String visitsAttachments(int count);
+
+  /// No description provided for @visitsEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Визитов пока нет'**
+  String get visitsEmpty;
+
+  /// No description provided for @visitsAdd.
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить визит'**
+  String get visitsAdd;
+
+  /// No description provided for @visitEdit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Визит'**
+  String get visitEdit;
+
+  /// No description provided for @visitFieldSpecialty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Специальность'**
+  String get visitFieldSpecialty;
+
+  /// No description provided for @visitOtherSpecialist.
+  ///
+  /// In ru, this message translates to:
+  /// **'Другой специалист'**
+  String get visitOtherSpecialist;
+
+  /// No description provided for @visitFieldSpecialtyName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Какой специалист'**
+  String get visitFieldSpecialtyName;
+
+  /// No description provided for @visitFieldDoctor.
+  ///
+  /// In ru, this message translates to:
+  /// **'Врач'**
+  String get visitFieldDoctor;
+
+  /// No description provided for @visitFieldDoctorHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Например, Е. Мунтяну'**
+  String get visitFieldDoctorHint;
+
+  /// No description provided for @visitFieldDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата'**
+  String get visitFieldDate;
+
+  /// No description provided for @visitFieldClinic.
+  ///
+  /// In ru, this message translates to:
+  /// **'Клиника'**
+  String get visitFieldClinic;
+
+  /// No description provided for @visitFieldConclusion.
+  ///
+  /// In ru, this message translates to:
+  /// **'Заключение врача'**
+  String get visitFieldConclusion;
+
+  /// No description provided for @visitNextCheckup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Следующий осмотр по плану'**
+  String get visitNextCheckup;
+
+  /// No description provided for @visitNextCheckupIn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через {months, plural, one{{months} месяц} few{{months} месяца} other{{months} месяцев}} · {date}'**
+  String visitNextCheckupIn(int months, String date);
+
+  /// No description provided for @visitSave.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить визит'**
+  String get visitSave;
+
+  /// No description provided for @visitDelete.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить визит'**
+  String get visitDelete;
+
+  /// No description provided for @visitDeleteConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить этот визит? План осмотров будет пересчитан.'**
+  String get visitDeleteConfirm;
+
+  /// No description provided for @visitDeleteAction.
+  ///
+  /// In ru, this message translates to:
+  /// **'Удалить'**
+  String get visitDeleteAction;
+
+  /// No description provided for @visitNotFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Визит не найден'**
+  String get visitNotFound;
 }
 
 class _AppLocalizationsDelegate

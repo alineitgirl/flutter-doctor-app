@@ -347,4 +347,101 @@ class AppLocalizationsRu extends AppLocalizations {
   String homeDoseTomorrow(String time) {
     return 'Завтра в $time';
   }
+
+  @override
+  String get commonCancel => 'Отмена';
+
+  @override
+  String get commonBack => 'Назад';
+
+  @override
+  String visitsPerYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'визитов за год',
+      few: 'визита за год',
+      one: 'визит за год',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsWithDocuments => 'с документами';
+
+  @override
+  String visitsAttachments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count файлов',
+      few: '$count файла',
+      one: '$count файл',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsEmpty => 'Визитов пока нет';
+
+  @override
+  String get visitsAdd => 'Добавить визит';
+
+  @override
+  String get visitEdit => 'Визит';
+
+  @override
+  String get visitFieldSpecialty => 'Специальность';
+
+  @override
+  String get visitOtherSpecialist => 'Другой специалист';
+
+  @override
+  String get visitFieldSpecialtyName => 'Какой специалист';
+
+  @override
+  String get visitFieldDoctor => 'Врач';
+
+  @override
+  String get visitFieldDoctorHint => 'Например, Е. Мунтяну';
+
+  @override
+  String get visitFieldDate => 'Дата';
+
+  @override
+  String get visitFieldClinic => 'Клиника';
+
+  @override
+  String get visitFieldConclusion => 'Заключение врача';
+
+  @override
+  String get visitNextCheckup => 'Следующий осмотр по плану';
+
+  @override
+  String visitNextCheckupIn(int months, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months месяцев',
+      few: '$months месяца',
+      one: '$months месяц',
+    );
+    return 'Через $_temp0 · $date';
+  }
+
+  @override
+  String get visitSave => 'Сохранить визит';
+
+  @override
+  String get visitDelete => 'Удалить визит';
+
+  @override
+  String get visitDeleteConfirm =>
+      'Удалить этот визит? План осмотров будет пересчитан.';
+
+  @override
+  String get visitDeleteAction => 'Удалить';
+
+  @override
+  String get visitNotFound => 'Визит не найден';
 }

@@ -1,7 +1,10 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/providers/clock_provider.dart';
+import '../../visits/domain/visits_calculator.dart';
+import '../../visits/presentation/visits_providers.dart';
 import '../data/demo_plan_repository.dart';
+import '../domain/checkup_rule.dart';
 import '../domain/plan_calculator.dart';
 import '../domain/plan_item.dart';
 import '../domain/plan_repository.dart';
@@ -11,15 +14,23 @@ part 'plan_providers.g.dart';
 
 // TODO(supabase): заменить демо-реализацию на SupabasePlanRepository.
 @Riverpod(keepAlive: true)
-PlanRepository planRepository(Ref ref) =>
-    DemoPlanRepository(clock: ref.watch(clockProvider));
+PlanRepository planRepository(Ref ref) => const DemoPlanRepository();
+
+/// Справочник правил плана (специальности в форме визита).
+@riverpod
+Future<List<CheckupRule>> planRules(Ref ref) =>
+    ref.watch(planRepositoryProvider).rules();
 
 @riverpod
 Future<PlanOverview> planOverview(Ref ref) async {
   final repo = ref.watch(planRepositoryProvider);
   final now = ref.watch(clockProvider)();
-  final (rules, records) = await (repo.rules(), repo.records()).wait;
-  return buildPlan(rules, records, today: now);
+  // Даты последних осмотров считаются из журнала визитов.
+  final (rules, visits) = await (
+    repo.rules(),
+    ref.watch(visitsControllerProvider.future),
+  ).wait;
+  return buildPlan(rules, lastVisitsByRule(visits), today: now);
 }
 
 /// Выбранный фильтр на экране плана; `null` — «Все».

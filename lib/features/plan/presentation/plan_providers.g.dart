@@ -48,7 +48,53 @@ final class PlanRepositoryProvider
   }
 }
 
-String _$planRepositoryHash() => r'3162b2b3b6f691e790420ecb05b714ec1780c1b3';
+String _$planRepositoryHash() => r'952376b32602b2f418bb236a5714e1fc90edc798';
+
+/// Справочник правил плана (специальности в форме визита).
+
+@ProviderFor(planRules)
+final planRulesProvider = PlanRulesProvider._();
+
+/// Справочник правил плана (специальности в форме визита).
+
+final class PlanRulesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<CheckupRule>>,
+          List<CheckupRule>,
+          FutureOr<List<CheckupRule>>
+        >
+    with
+        $FutureModifier<List<CheckupRule>>,
+        $FutureProvider<List<CheckupRule>> {
+  /// Справочник правил плана (специальности в форме визита).
+  PlanRulesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'planRulesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$planRulesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<CheckupRule>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<CheckupRule>> create(Ref ref) {
+    return planRules(ref);
+  }
+}
+
+String _$planRulesHash() => r'0105a5338e4628b6bac9a4d67b983ecefbd04e87';
 
 @ProviderFor(planOverview)
 final planOverviewProvider = PlanOverviewProvider._();
@@ -87,7 +133,7 @@ final class PlanOverviewProvider
   }
 }
 
-String _$planOverviewHash() => r'83970c302efe9d822bda71439a74d46270152b80';
+String _$planOverviewHash() => r'0e5fa7e4501d7bea9e29dd5e56117215af5495fa';
 
 /// Выбранный фильтр на экране плана; `null` — «Все».
 

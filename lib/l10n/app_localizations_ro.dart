@@ -350,4 +350,101 @@ class AppLocalizationsRo extends AppLocalizations {
   String homeDoseTomorrow(String time) {
     return 'Mâine la $time';
   }
+
+  @override
+  String get commonCancel => 'Anulează';
+
+  @override
+  String get commonBack => 'Înapoi';
+
+  @override
+  String visitsPerYear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'de vizite pe an',
+      few: 'vizite pe an',
+      one: 'vizită pe an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsWithDocuments => 'cu documente';
+
+  @override
+  String visitsAttachments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de fișiere',
+      few: '$count fișiere',
+      one: '$count fișier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsEmpty => 'Încă nu sunt vizite';
+
+  @override
+  String get visitsAdd => 'Adaugă vizită';
+
+  @override
+  String get visitEdit => 'Vizită';
+
+  @override
+  String get visitFieldSpecialty => 'Specialitate';
+
+  @override
+  String get visitOtherSpecialist => 'Alt specialist';
+
+  @override
+  String get visitFieldSpecialtyName => 'Ce specialist';
+
+  @override
+  String get visitFieldDoctor => 'Medic';
+
+  @override
+  String get visitFieldDoctorHint => 'De exemplu, E. Munteanu';
+
+  @override
+  String get visitFieldDate => 'Data';
+
+  @override
+  String get visitFieldClinic => 'Clinica';
+
+  @override
+  String get visitFieldConclusion => 'Concluzia medicului';
+
+  @override
+  String get visitNextCheckup => 'Următorul control conform planului';
+
+  @override
+  String visitNextCheckupIn(int months, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: '$months de luni',
+      few: '$months luni',
+      one: '$months lună',
+    );
+    return 'Peste $_temp0 · $date';
+  }
+
+  @override
+  String get visitSave => 'Salvează vizita';
+
+  @override
+  String get visitDelete => 'Șterge vizita';
+
+  @override
+  String get visitDeleteConfirm =>
+      'Ștergeți această vizită? Planul controalelor va fi recalculat.';
+
+  @override
+  String get visitDeleteAction => 'Șterge';
+
+  @override
+  String get visitNotFound => 'Vizita nu a fost găsită';
 }

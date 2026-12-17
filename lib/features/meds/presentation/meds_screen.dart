@@ -10,6 +10,7 @@ import '../../../core/providers/clock_provider.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/gradient_fab.dart';
 import '../../../core/widgets/gradient_header.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/dose_slot.dart';
@@ -34,7 +35,14 @@ class MedsScreen extends ConsumerWidget {
         error: (_, _) =>
             ErrorView(onRetry: () => ref.invalidate(medsControllerProvider)),
       ),
-      floatingActionButton: meds.hasValue ? const _AddFab() : null,
+      floatingActionButton: meds.hasValue
+          ? GradientFab(
+              key: const Key('meds-add'),
+              label: AppLocalizations.of(context).medsAdd,
+              onPressed: () => context.push(AppRoutes.newMedication),
+              bottomInset: GradientFab.navInset(context),
+            )
+          : null,
     );
   }
 }
@@ -205,55 +213,6 @@ class _SectionTitle extends StatelessWidget {
             fontSize: 18,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.18,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _AddFab extends StatelessWidget {
-  const _AddFab();
-
-  @override
-  Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(22);
-    final label = AppLocalizations.of(context).medsAdd;
-
-    return Tooltip(
-      message: label,
-      child: Semantics(
-        button: true,
-        label: label,
-        excludeSemantics: true,
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            key: const Key('meds-add'),
-            onTap: () => context.push(AppRoutes.newMedication),
-            borderRadius: radius,
-            child: Ink(
-              width: 62,
-              height: 62,
-              decoration: BoxDecoration(
-                borderRadius: radius,
-                gradient: const LinearGradient(
-                  colors: [AppColors.navy, AppColors.blue],
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.link.withValues(alpha: 0.48),
-                    blurRadius: 32,
-                    offset: const Offset(0, 16),
-                  ),
-                ],
-              ),
-              child: const Icon(
-                Icons.add_rounded,
-                size: 30,
-                color: Colors.white,
-              ),
-            ),
           ),
         ),
       ),

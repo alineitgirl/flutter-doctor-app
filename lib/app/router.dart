@@ -15,7 +15,7 @@ import '../features/profile/presentation/profile_screen.dart';
 import '../features/scan/presentation/review_screen.dart';
 import '../features/scan/presentation/scan_screen.dart';
 import '../features/summary/presentation/summary_screen.dart';
-import '../features/visits/presentation/new_visit_screen.dart';
+import '../features/visits/presentation/visit_form_screen.dart';
 import '../features/visits/presentation/visits_screen.dart';
 import 'routes.dart';
 
@@ -64,7 +64,14 @@ GoRouter router(Ref ref) {
                       GoRoute(
                         path: 'new',
                         parentNavigatorKey: _rootNavigatorKey,
-                        builder: (context, state) => const NewVisitScreen(),
+                        builder: (context, state) => const VisitFormScreen(),
+                      ),
+                      GoRoute(
+                        path: ':visitId/edit',
+                        parentNavigatorKey: _rootNavigatorKey,
+                        builder: (context, state) => VisitFormScreen(
+                          visitId: state.pathParameters['visitId'],
+                        ),
                       ),
                     ],
                   ),

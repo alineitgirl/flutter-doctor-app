@@ -6,6 +6,7 @@ abstract final class AppRoutes {
   static const plan = '/plan'; // 04
   static const visits = '/plan/visits'; // 05
   static const newVisit = '/plan/visits/new'; // 10
+  static String editVisit(String id) => '/plan/visits/$id/edit'; // 10
   static const labs = '/labs'; // 06
   static const scan = '/labs/scan'; // 08
   static const scanReview = '/labs/scan/review'; // 09

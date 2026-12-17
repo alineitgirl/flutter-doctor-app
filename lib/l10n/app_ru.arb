@@ -194,5 +194,52 @@
         "type": "String"
       }
     }
-  }
+  },
+  "commonCancel": "Отмена",
+  "commonBack": "Назад",
+  "visitsPerYear": "{count, plural, one{визит за год} few{визита за год} other{визитов за год}}",
+  "@visitsPerYear": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsWithDocuments": "с документами",
+  "visitsAttachments": "{count, plural, one{{count} файл} few{{count} файла} other{{count} файлов}}",
+  "@visitsAttachments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsEmpty": "Визитов пока нет",
+  "visitsAdd": "Добавить визит",
+  "visitEdit": "Визит",
+  "visitFieldSpecialty": "Специальность",
+  "visitOtherSpecialist": "Другой специалист",
+  "visitFieldSpecialtyName": "Какой специалист",
+  "visitFieldDoctor": "Врач",
+  "visitFieldDoctorHint": "Например, Е. Мунтяну",
+  "visitFieldDate": "Дата",
+  "visitFieldClinic": "Клиника",
+  "visitFieldConclusion": "Заключение врача",
+  "visitNextCheckup": "Следующий осмотр по плану",
+  "visitNextCheckupIn": "Через {months, plural, one{{months} месяц} few{{months} месяца} other{{months} месяцев}} · {date}",
+  "@visitNextCheckupIn": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "visitSave": "Сохранить визит",
+  "visitDelete": "Удалить визит",
+  "visitDeleteConfirm": "Удалить этот визит? План осмотров будет пересчитан.",
+  "visitDeleteAction": "Удалить",
+  "visitNotFound": "Визит не найден"
 }

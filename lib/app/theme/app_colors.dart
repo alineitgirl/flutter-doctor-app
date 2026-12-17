@@ -7,6 +7,12 @@ abstract final class AppColors {
   static const textSecondary = Color(0xFF46577A);
   static const link = Color(0xFF1F5FBF);
 
+  /// Светлая подложка под ссылочные бейджи («2 файла»).
+  static const linkSoft = Color(0xFFE4EDFE);
+
+  /// Линия ленты в журнале визитов.
+  static const timeline = Color(0xFF8FB0EA);
+
   static const navyDeep = Color(0xFF051642);
   static const navy = Color(0xFF123A96);
   static const blue = Color(0xFF2F6BDA);
