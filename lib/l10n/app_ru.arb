@@ -19,5 +19,79 @@
   "screenMeds": "Лекарства",
   "screenSummary": "Сводка для врача",
   "screenProfile": "Профиль и данные",
-  "placeholderInProgress": "Экран в разработке"
+  "placeholderInProgress": "Экран в разработке",
+  "commonRetry": "Повторить",
+  "commonLoadError": "Не удалось загрузить данные",
+  "statusOk": "В порядке",
+  "statusSoon": "Скоро",
+  "statusOverdue": "Просрочено",
+  "planFilterAll": "Все",
+  "planEmpty": "Нет пунктов с таким статусом",
+  "planOkOf": "{ok} из {total, plural, one{{total} пункта} other{{total} пунктов}} в порядке",
+  "@planOkOf": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "careIndexSemantics": "Индекс заботы: {percent, plural, one{{percent} процент} few{{percent} процента} other{{percent} процентов}}",
+  "@careIndexSemantics": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "planNoVisits": "Визитов ещё не было",
+  "planLastVisitMonthsAgo": "Был {months, plural, =0{в этом месяце} one{{months} месяц назад} few{{months} месяца назад} other{{months} месяцев назад}}",
+  "@planLastVisitMonthsAgo": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "planDueToday": "Сегодня",
+  "planDueInDays": "Через {days, plural, one{{days} день} few{{days} дня} other{{days} дней}}",
+  "@planDueInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "planDueInWeeks": "Через {weeks, plural, one{{weeks} неделю} few{{weeks} недели} other{{weeks} недель}}",
+  "@planDueInWeeks": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "planEveryYear": "раз в год",
+  "planEveryHalfYear": "раз в полгода",
+  "planEveryMonths": "раз в {months, plural, one{{months} месяц} few{{months} месяца} other{{months} месяцев}}",
+  "@planEveryMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "planNextIn": "Следующий {month, select, m1{в январе} m2{в феврале} m3{в марте} m4{в апреле} m5{в мае} m6{в июне} m7{в июле} m8{в августе} m9{в сентябре} m10{в октябре} m11{в ноябре} m12{в декабре} other{}} {year}",
+  "@planNextIn": {
+    "description": "month: m1..m12, year: four-digit year",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  }
 }

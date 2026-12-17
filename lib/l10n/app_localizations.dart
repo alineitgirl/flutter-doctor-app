@@ -217,6 +217,114 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Экран в разработке'**
   String get placeholderInProgress;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторить'**
+  String get commonRetry;
+
+  /// No description provided for @commonLoadError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось загрузить данные'**
+  String get commonLoadError;
+
+  /// No description provided for @statusOk.
+  ///
+  /// In ru, this message translates to:
+  /// **'В порядке'**
+  String get statusOk;
+
+  /// No description provided for @statusSoon.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скоро'**
+  String get statusSoon;
+
+  /// No description provided for @statusOverdue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Просрочено'**
+  String get statusOverdue;
+
+  /// No description provided for @planFilterAll.
+  ///
+  /// In ru, this message translates to:
+  /// **'Все'**
+  String get planFilterAll;
+
+  /// No description provided for @planEmpty.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет пунктов с таким статусом'**
+  String get planEmpty;
+
+  /// No description provided for @planOkOf.
+  ///
+  /// In ru, this message translates to:
+  /// **'{ok} из {total, plural, one{{total} пункта} other{{total} пунктов}} в порядке'**
+  String planOkOf(int ok, int total);
+
+  /// No description provided for @careIndexSemantics.
+  ///
+  /// In ru, this message translates to:
+  /// **'Индекс заботы: {percent, plural, one{{percent} процент} few{{percent} процента} other{{percent} процентов}}'**
+  String careIndexSemantics(int percent);
+
+  /// No description provided for @planNoVisits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Визитов ещё не было'**
+  String get planNoVisits;
+
+  /// No description provided for @planLastVisitMonthsAgo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Был {months, plural, =0{в этом месяце} one{{months} месяц назад} few{{months} месяца назад} other{{months} месяцев назад}}'**
+  String planLastVisitMonthsAgo(int months);
+
+  /// No description provided for @planDueToday.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня'**
+  String get planDueToday;
+
+  /// No description provided for @planDueInDays.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через {days, plural, one{{days} день} few{{days} дня} other{{days} дней}}'**
+  String planDueInDays(int days);
+
+  /// No description provided for @planDueInWeeks.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через {weeks, plural, one{{weeks} неделю} few{{weeks} недели} other{{weeks} недель}}'**
+  String planDueInWeeks(int weeks);
+
+  /// No description provided for @planEveryYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'раз в год'**
+  String get planEveryYear;
+
+  /// No description provided for @planEveryHalfYear.
+  ///
+  /// In ru, this message translates to:
+  /// **'раз в полгода'**
+  String get planEveryHalfYear;
+
+  /// No description provided for @planEveryMonths.
+  ///
+  /// In ru, this message translates to:
+  /// **'раз в {months, plural, one{{months} месяц} few{{months} месяца} other{{months} месяцев}}'**
+  String planEveryMonths(int months);
+
+  /// month: m1..m12, year: four-digit year
+  ///
+  /// In ru, this message translates to:
+  /// **'Следующий {month, select, m1{в январе} m2{в феврале} m3{в марте} m4{в апреле} m5{в мае} m6{в июне} m7{в июле} m8{в августе} m9{в сентябре} m10{в октябре} m11{в ноябре} m12{в декабре} other{}} {year}'**
+  String planNextIn(String month, String year);
 }
 
 class _AppLocalizationsDelegate

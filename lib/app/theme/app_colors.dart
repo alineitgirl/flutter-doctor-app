@@ -16,6 +16,12 @@ abstract final class AppColors {
   static const gold = Color(0xFFC9A45C);
   static const ringTrack = Color(0xFFDCE6F8);
 
+  /// Вторичный текст на градиентной шапке.
+  static const onBrandMuted = Color(0xFFDCE8FF);
+
+  /// Цвет мягких синих теней у карточек и навигации.
+  static const shadow = Color(0xFF0B2369);
+
   static const okBackground = Color(0xFFDDF3E6);
   static const okForeground = Color(0xFF0F6A3D);
   static const soonBackground = Color(0xFFFFEFCB);
