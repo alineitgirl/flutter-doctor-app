@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'visit_attachment.dart';
+
 part 'visit.freezed.dart';
 
 /// Визит к врачу или обследование.
@@ -22,15 +24,14 @@ abstract class Visit with _$Visit {
     String? clinic,
     String? conclusion,
 
-    /// Вложения (пока только имена; файлы появятся вместе со Storage).
-    @Default(<String>[]) List<String> attachments,
+    @Default(<VisitAttachment>[]) List<VisitAttachment> attachments,
   }) = _Visit;
 
   /// «Терапевт, Н. Попеску» или просто специальность.
   String get title => doctor == null ? specialty : '$specialty, $doctor';
 }
 
-/// Данные визита до сохранения (без id).
+/// Данные визита до сохранения (без id). Файлы загружаются отдельно.
 @freezed
 abstract class VisitDraft with _$VisitDraft {
   const factory VisitDraft({
@@ -40,6 +41,5 @@ abstract class VisitDraft with _$VisitDraft {
     String? doctor,
     String? clinic,
     String? conclusion,
-    @Default(<String>[]) List<String> attachments,
   }) = _VisitDraft;
 }

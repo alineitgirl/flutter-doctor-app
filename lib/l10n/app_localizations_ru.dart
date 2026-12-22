@@ -681,4 +681,64 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get authSignOut => 'Выйти';
+
+  @override
+  String get visitAttach => 'Прикрепить заключение или снимок';
+
+  @override
+  String get attachCamera => 'Сфотографировать';
+
+  @override
+  String get attachGallery => 'Выбрать фото';
+
+  @override
+  String get attachPdf => 'Выбрать PDF';
+
+  @override
+  String attachRemove(String name) {
+    return 'Убрать файл $name';
+  }
+
+  @override
+  String attachPending(String size) {
+    return 'Загрузится при сохранении · $size';
+  }
+
+  @override
+  String attachSizeKb(int kb) {
+    return '$kb КБ';
+  }
+
+  @override
+  String attachSizeMb(String mb) {
+    return '$mb МБ';
+  }
+
+  @override
+  String get attachUnsupported =>
+      'Можно прикрепить фото (JPG, PNG, HEIC) или PDF';
+
+  @override
+  String attachTooLarge(int mb) {
+    return 'Файл больше $mb МБ';
+  }
+
+  @override
+  String attachTooMany(int count) {
+    return 'К визиту можно прикрепить не больше $count файлов';
+  }
+
+  @override
+  String get attachPickError =>
+      'Не удалось выбрать файл. Проверьте доступ к камере и фото';
+
+  @override
+  String get attachNotSaved =>
+      'Визит сохранён, но часть файлов не загрузилась. Откройте визит и прикрепите их снова';
+
+  @override
+  String get attachOpenError => 'Не удалось открыть файл';
+
+  @override
+  String get attachNotFound => 'Файл не найден в хранилище';
 }

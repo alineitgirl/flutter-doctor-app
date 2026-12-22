@@ -1,9 +1,18 @@
 import '../../../core/supabase/pg_types.dart';
 import '../domain/visit.dart';
+import '../domain/visit_attachment.dart';
+
+const attachmentColumns = 'id, file_name, storage_path';
 
 const visitColumns =
     'id, date, rule_id, specialty, doctor, clinic, conclusion, '
-    'visit_attachments(file_name)';
+    'visit_attachments($attachmentColumns)';
+
+VisitAttachment attachmentFromRow(Map<String, dynamic> row) => VisitAttachment(
+  id: row['id'] as String,
+  fileName: row['file_name'] as String,
+  storagePath: row['storage_path'] as String,
+);
 
 Visit visitFromRow(Map<String, dynamic> row) => Visit(
   id: row['id'] as String,
@@ -15,9 +24,22 @@ Visit visitFromRow(Map<String, dynamic> row) => Visit(
   conclusion: row['conclusion'] as String?,
   attachments: [
     for (final a in (row['visit_attachments'] as List?) ?? const [])
-      (a as Map<String, dynamic>)['file_name'] as String,
+      attachmentFromRow(a as Map<String, dynamic>),
   ],
 );
+
+/// Путь файла в бакете: первая папка — владелец (так требуют политики
+/// Storage и check-ограничение таблицы), вторая — визит. Имя файла —
+/// случайный id, чтобы не зависеть от кириллицы и пробелов в исходном имени.
+String attachmentStoragePath({
+  required String userId,
+  required String visitId,
+  required String attachmentId,
+  required String fileName,
+}) {
+  final ext = attachmentExtension(fileName);
+  return '$userId/$visitId/$attachmentId${ext.isEmpty ? '' : '.$ext'}';
+}
 
 /// Поля визита для insert/update. Вложения хранятся в отдельной таблице.
 Map<String, dynamic> visitToRow({

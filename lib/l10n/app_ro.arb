@@ -166,5 +166,20 @@
   "errorNetwork": "Nu există conexiune cu serverul. Verificați internetul și încercați din nou",
   "validationEmail": "Introduceți un e-mail valid",
   "validationPasswordShort": "Cel puțin {min} caractere",
-  "authSignOut": "Ieșire"
+  "authSignOut": "Ieșire",
+  "visitAttach": "Atașați concluzia sau o imagine",
+  "attachCamera": "Fotografiați",
+  "attachGallery": "Alegeți o fotografie",
+  "attachPdf": "Alegeți un PDF",
+  "attachRemove": "Eliminați fișierul {name}",
+  "attachPending": "Se va încărca la salvare · {size}",
+  "attachSizeKb": "{kb} KB",
+  "attachSizeMb": "{mb} MB",
+  "attachUnsupported": "Puteți atașa fotografii (JPG, PNG, HEIC) sau PDF",
+  "attachTooLarge": "Fișierul depășește {mb} MB",
+  "attachTooMany": "La o vizită se pot atașa cel mult {count} fișiere",
+  "attachPickError": "Fișierul nu a putut fi ales. Verificați accesul la cameră și fotografii",
+  "attachNotSaved": "Vizita a fost salvată, dar unele fișiere nu s-au încărcat. Deschideți vizita și atașați-le din nou",
+  "attachOpenError": "Fișierul nu a putut fi deschis",
+  "attachNotFound": "Fișierul nu a fost găsit în stocare"
 }

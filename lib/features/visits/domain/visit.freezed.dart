@@ -18,8 +18,7 @@ mixin _$Visit {
  String get id;/// Дата визита (только дата, UTC).
  DateTime get date;/// Правило плана, к которому относится визит; `null` — вне плана.
  String? get ruleId;/// Название специальности на момент визита («Терапевт»).
- String get specialty; String? get doctor; String? get clinic; String? get conclusion;/// Вложения (пока только имена; файлы появятся вместе со Storage).
- List<String> get attachments;
+ String get specialty; String? get doctor; String? get clinic; String? get conclusion; List<VisitAttachment> get attachments;
 /// Create a copy of Visit
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -55,7 +54,7 @@ abstract mixin class $VisitCopyWith<$Res>  {
   factory $VisitCopyWith(Visit value, $Res Function(Visit) _then) = _$VisitCopyWithImpl;
 @useResult
 $Res call({
- String id, DateTime date, String? ruleId, String specialty, String? doctor, String? clinic, String? conclusion, List<String> attachments
+ String id, DateTime date, String? ruleId, String specialty, String? doctor, String? clinic, String? conclusion, List<VisitAttachment> attachments
 });
 
 
@@ -82,7 +81,7 @@ as String,doctor: freezed == doctor ? _self.doctor : doctor // ignore: cast_null
 as String?,clinic: freezed == clinic ? _self.clinic : clinic // ignore: cast_nullable_to_non_nullable
 as String?,conclusion: freezed == conclusion ? _self.conclusion : conclusion // ignore: cast_nullable_to_non_nullable
 as String?,attachments: null == attachments ? _self.attachments : attachments // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as List<VisitAttachment>,
   ));
 }
 
@@ -167,7 +166,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion,  List<String> attachments)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion,  List<VisitAttachment> attachments)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Visit() when $default != null:
 return $default(_that.id,_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clinic,_that.conclusion,_that.attachments);case _:
@@ -188,7 +187,7 @@ return $default(_that.id,_that.date,_that.ruleId,_that.specialty,_that.doctor,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion,  List<String> attachments)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion,  List<VisitAttachment> attachments)  $default,) {final _that = this;
 switch (_that) {
 case _Visit():
 return $default(_that.id,_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clinic,_that.conclusion,_that.attachments);case _:
@@ -208,7 +207,7 @@ return $default(_that.id,_that.date,_that.ruleId,_that.specialty,_that.doctor,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion,  List<String> attachments)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion,  List<VisitAttachment> attachments)?  $default,) {final _that = this;
 switch (_that) {
 case _Visit() when $default != null:
 return $default(_that.id,_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clinic,_that.conclusion,_that.attachments);case _:
@@ -223,7 +222,7 @@ return $default(_that.id,_that.date,_that.ruleId,_that.specialty,_that.doctor,_t
 
 
 class _Visit extends Visit {
-  const _Visit({required this.id, required this.date, this.ruleId, required this.specialty, this.doctor, this.clinic, this.conclusion,  List<String> attachments = const <String>[]}): _attachments = attachments,super._();
+  const _Visit({required this.id, required this.date, this.ruleId, required this.specialty, this.doctor, this.clinic, this.conclusion,  List<VisitAttachment> attachments = const <VisitAttachment>[]}): _attachments = attachments,super._();
   
 
 @override final  String id;
@@ -236,10 +235,8 @@ class _Visit extends Visit {
 @override final  String? doctor;
 @override final  String? clinic;
 @override final  String? conclusion;
-/// Вложения (пока только имена; файлы появятся вместе со Storage).
- final  List<String> _attachments;
-/// Вложения (пока только имена; файлы появятся вместе со Storage).
-@override@JsonKey() List<String> get attachments {
+ final  List<VisitAttachment> _attachments;
+@override@JsonKey() List<VisitAttachment> get attachments {
   if (_attachments is EqualUnmodifiableListView) return _attachments;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_attachments);
@@ -278,7 +275,7 @@ abstract mixin class _$VisitCopyWith<$Res> implements $VisitCopyWith<$Res> {
   factory _$VisitCopyWith(_Visit value, $Res Function(_Visit) _then) = __$VisitCopyWithImpl;
 @override @useResult
 $Res call({
- String id, DateTime date, String? ruleId, String specialty, String? doctor, String? clinic, String? conclusion, List<String> attachments
+ String id, DateTime date, String? ruleId, String specialty, String? doctor, String? clinic, String? conclusion, List<VisitAttachment> attachments
 });
 
 
@@ -305,7 +302,7 @@ as String,doctor: freezed == doctor ? _self.doctor : doctor // ignore: cast_null
 as String?,clinic: freezed == clinic ? _self.clinic : clinic // ignore: cast_nullable_to_non_nullable
 as String?,conclusion: freezed == conclusion ? _self.conclusion : conclusion // ignore: cast_nullable_to_non_nullable
 as String?,attachments: null == attachments ? _self._attachments : attachments // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as List<VisitAttachment>,
   ));
 }
 
@@ -315,7 +312,7 @@ as List<String>,
 /// @nodoc
 mixin _$VisitDraft {
 
- DateTime get date; String? get ruleId; String get specialty; String? get doctor; String? get clinic; String? get conclusion; List<String> get attachments;
+ DateTime get date; String? get ruleId; String get specialty; String? get doctor; String? get clinic; String? get conclusion;
 /// Create a copy of VisitDraft
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -327,20 +324,20 @@ $VisitDraftCopyWith<VisitDraft> get copyWith => _$VisitDraftCopyWithImpl<VisitDr
 @override
 bool operator ==(Object other) {
   final _this = this as VisitDraft;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitDraft&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.ruleId, _this.ruleId) || other.ruleId == _this.ruleId)&&(identical(other.specialty, _this.specialty) || other.specialty == _this.specialty)&&(identical(other.doctor, _this.doctor) || other.doctor == _this.doctor)&&(identical(other.clinic, _this.clinic) || other.clinic == _this.clinic)&&(identical(other.conclusion, _this.conclusion) || other.conclusion == _this.conclusion)&&const DeepCollectionEquality().equals(other.attachments, _this.attachments));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitDraft&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.ruleId, _this.ruleId) || other.ruleId == _this.ruleId)&&(identical(other.specialty, _this.specialty) || other.specialty == _this.specialty)&&(identical(other.doctor, _this.doctor) || other.doctor == _this.doctor)&&(identical(other.clinic, _this.clinic) || other.clinic == _this.clinic)&&(identical(other.conclusion, _this.conclusion) || other.conclusion == _this.conclusion));
 }
 
 
 @override
 int get hashCode {
   final _this = this as VisitDraft;
-  return Object.hash(runtimeType,_this.date,_this.ruleId,_this.specialty,_this.doctor,_this.clinic,_this.conclusion,const DeepCollectionEquality().hash(_this.attachments));
+  return Object.hash(runtimeType,_this.date,_this.ruleId,_this.specialty,_this.doctor,_this.clinic,_this.conclusion);
 }
 
 @override
 String toString() {
   final _this = this as VisitDraft;
-  return 'VisitDraft(date: ${_this.date}, ruleId: ${_this.ruleId}, specialty: ${_this.specialty}, doctor: ${_this.doctor}, clinic: ${_this.clinic}, conclusion: ${_this.conclusion}, attachments: ${_this.attachments})';
+  return 'VisitDraft(date: ${_this.date}, ruleId: ${_this.ruleId}, specialty: ${_this.specialty}, doctor: ${_this.doctor}, clinic: ${_this.clinic}, conclusion: ${_this.conclusion})';
 }
 
 
@@ -351,7 +348,7 @@ abstract mixin class $VisitDraftCopyWith<$Res>  {
   factory $VisitDraftCopyWith(VisitDraft value, $Res Function(VisitDraft) _then) = _$VisitDraftCopyWithImpl;
 @useResult
 $Res call({
- DateTime date, String? ruleId, String specialty, String? doctor, String? clinic, String? conclusion, List<String> attachments
+ DateTime date, String? ruleId, String specialty, String? doctor, String? clinic, String? conclusion
 });
 
 
@@ -368,7 +365,7 @@ class _$VisitDraftCopyWithImpl<$Res>
 
 /// Create a copy of VisitDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? ruleId = freezed,Object? specialty = null,Object? doctor = freezed,Object? clinic = freezed,Object? conclusion = freezed,Object? attachments = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? ruleId = freezed,Object? specialty = null,Object? doctor = freezed,Object? clinic = freezed,Object? conclusion = freezed,}) {
   return _then(VisitDraft(
 date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,ruleId: freezed == ruleId ? _self.ruleId : ruleId // ignore: cast_nullable_to_non_nullable
@@ -376,8 +373,7 @@ as String?,specialty: null == specialty ? _self.specialty : specialty // ignore:
 as String,doctor: freezed == doctor ? _self.doctor : doctor // ignore: cast_nullable_to_non_nullable
 as String?,clinic: freezed == clinic ? _self.clinic : clinic // ignore: cast_nullable_to_non_nullable
 as String?,conclusion: freezed == conclusion ? _self.conclusion : conclusion // ignore: cast_nullable_to_non_nullable
-as String?,attachments: null == attachments ? _self.attachments : attachments // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as String?,
   ));
 }
 
@@ -462,10 +458,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion,  List<String> attachments)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VisitDraft() when $default != null:
-return $default(_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clinic,_that.conclusion,_that.attachments);case _:
+return $default(_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clinic,_that.conclusion);case _:
   return orElse();
 
 }
@@ -483,10 +479,10 @@ return $default(_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clini
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion,  List<String> attachments)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion)  $default,) {final _that = this;
 switch (_that) {
 case _VisitDraft():
-return $default(_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clinic,_that.conclusion,_that.attachments);case _:
+return $default(_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clinic,_that.conclusion);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -503,10 +499,10 @@ return $default(_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clini
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion,  List<String> attachments)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime date,  String? ruleId,  String specialty,  String? doctor,  String? clinic,  String? conclusion)?  $default,) {final _that = this;
 switch (_that) {
 case _VisitDraft() when $default != null:
-return $default(_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clinic,_that.conclusion,_that.attachments);case _:
+return $default(_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clinic,_that.conclusion);case _:
   return null;
 
 }
@@ -518,7 +514,7 @@ return $default(_that.date,_that.ruleId,_that.specialty,_that.doctor,_that.clini
 
 
 class _VisitDraft implements VisitDraft {
-  const _VisitDraft({required this.date, this.ruleId, required this.specialty, this.doctor, this.clinic, this.conclusion,  List<String> attachments = const <String>[]}): _attachments = attachments;
+  const _VisitDraft({required this.date, this.ruleId, required this.specialty, this.doctor, this.clinic, this.conclusion});
   
 
 @override final  DateTime date;
@@ -527,13 +523,6 @@ class _VisitDraft implements VisitDraft {
 @override final  String? doctor;
 @override final  String? clinic;
 @override final  String? conclusion;
- final  List<String> _attachments;
-@override@JsonKey() List<String> get attachments {
-  if (_attachments is EqualUnmodifiableListView) return _attachments;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_attachments);
-}
-
 
 /// Create a copy of VisitDraft
 /// with the given fields replaced by the non-null parameter values.
@@ -545,18 +534,18 @@ _$VisitDraftCopyWith<_VisitDraft> get copyWith => __$VisitDraftCopyWithImpl<_Vis
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitDraft&&(identical(other.date, date) || other.date == date)&&(identical(other.ruleId, ruleId) || other.ruleId == ruleId)&&(identical(other.specialty, specialty) || other.specialty == specialty)&&(identical(other.doctor, doctor) || other.doctor == doctor)&&(identical(other.clinic, clinic) || other.clinic == clinic)&&(identical(other.conclusion, conclusion) || other.conclusion == conclusion)&&const DeepCollectionEquality().equals(other.attachments, _attachments));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitDraft&&(identical(other.date, date) || other.date == date)&&(identical(other.ruleId, ruleId) || other.ruleId == ruleId)&&(identical(other.specialty, specialty) || other.specialty == specialty)&&(identical(other.doctor, doctor) || other.doctor == doctor)&&(identical(other.clinic, clinic) || other.clinic == clinic)&&(identical(other.conclusion, conclusion) || other.conclusion == conclusion));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,date,ruleId,specialty,doctor,clinic,conclusion,const DeepCollectionEquality().hash(_attachments));
+    return Object.hash(runtimeType,date,ruleId,specialty,doctor,clinic,conclusion);
 }
 
 @override
 String toString() {
-    return 'VisitDraft(date: $date, ruleId: $ruleId, specialty: $specialty, doctor: $doctor, clinic: $clinic, conclusion: $conclusion, attachments: $attachments)';
+    return 'VisitDraft(date: $date, ruleId: $ruleId, specialty: $specialty, doctor: $doctor, clinic: $clinic, conclusion: $conclusion)';
 }
 
 
@@ -567,7 +556,7 @@ abstract mixin class _$VisitDraftCopyWith<$Res> implements $VisitDraftCopyWith<$
   factory _$VisitDraftCopyWith(_VisitDraft value, $Res Function(_VisitDraft) _then) = __$VisitDraftCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime date, String? ruleId, String specialty, String? doctor, String? clinic, String? conclusion, List<String> attachments
+ DateTime date, String? ruleId, String specialty, String? doctor, String? clinic, String? conclusion
 });
 
 
@@ -584,7 +573,7 @@ class __$VisitDraftCopyWithImpl<$Res>
 
 /// Create a copy of VisitDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? date = null,Object? ruleId = freezed,Object? specialty = null,Object? doctor = freezed,Object? clinic = freezed,Object? conclusion = freezed,Object? attachments = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? date = null,Object? ruleId = freezed,Object? specialty = null,Object? doctor = freezed,Object? clinic = freezed,Object? conclusion = freezed,}) {
   return _then(_VisitDraft(
 date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,ruleId: freezed == ruleId ? _self.ruleId : ruleId // ignore: cast_nullable_to_non_nullable
@@ -592,8 +581,7 @@ as String?,specialty: null == specialty ? _self.specialty : specialty // ignore:
 as String,doctor: freezed == doctor ? _self.doctor : doctor // ignore: cast_nullable_to_non_nullable
 as String?,clinic: freezed == clinic ? _self.clinic : clinic // ignore: cast_nullable_to_non_nullable
 as String?,conclusion: freezed == conclusion ? _self.conclusion : conclusion // ignore: cast_nullable_to_non_nullable
-as String?,attachments: null == attachments ? _self._attachments : attachments // ignore: cast_nullable_to_non_nullable
-as List<String>,
+as String?,
   ));
 }
 

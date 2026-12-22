@@ -386,5 +386,62 @@
       }
     }
   },
-  "authSignOut": "Выйти"
+  "authSignOut": "Выйти",
+  "visitAttach": "Прикрепить заключение или снимок",
+  "attachCamera": "Сфотографировать",
+  "attachGallery": "Выбрать фото",
+  "attachPdf": "Выбрать PDF",
+  "attachRemove": "Убрать файл {name}",
+  "@attachRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachPending": "Загрузится при сохранении · {size}",
+  "@attachPending": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "attachSizeKb": "{kb} КБ",
+  "@attachSizeKb": {
+    "placeholders": {
+      "kb": {
+        "type": "int"
+      }
+    }
+  },
+  "attachSizeMb": "{mb} МБ",
+  "@attachSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "attachUnsupported": "Можно прикрепить фото (JPG, PNG, HEIC) или PDF",
+  "attachTooLarge": "Файл больше {mb} МБ",
+  "@attachTooLarge": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "attachTooMany": "К визиту можно прикрепить не больше {count} файлов",
+  "@attachTooMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attachPickError": "Не удалось выбрать файл. Проверьте доступ к камере и фото",
+  "attachNotSaved": "Визит сохранён, но часть файлов не загрузилась. Откройте визит и прикрепите их снова",
+  "attachOpenError": "Не удалось открыть файл",
+  "attachNotFound": "Файл не найден в хранилище"
 }

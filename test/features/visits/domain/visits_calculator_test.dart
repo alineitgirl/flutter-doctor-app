@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:health_app/features/visits/domain/visit.dart';
+import 'package:health_app/features/visits/domain/visit_attachment.dart';
 import 'package:health_app/features/visits/domain/visits_calculator.dart';
 
 Visit _visit(
@@ -12,7 +13,10 @@ Visit _visit(
   date: date,
   ruleId: ruleId,
   specialty: 'Врач',
-  attachments: attachments,
+  attachments: [
+    for (final name in attachments)
+      VisitAttachment(id: name, fileName: name, storagePath: 'u/$id/$name'),
+  ],
 );
 
 void main() {

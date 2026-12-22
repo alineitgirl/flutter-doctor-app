@@ -22,6 +22,11 @@ final class EmailTakenFailure extends Failure {
   const EmailTakenFailure();
 }
 
+/// Запрошенная запись или файл не найдены.
+final class NotFoundFailure extends Failure {
+  const NotFoundFailure();
+}
+
 /// Сервер отклонил запрос (нет прав, сессия истекла и т. п.).
 final class UnknownFailure extends Failure {
   const UnknownFailure([this.code]);

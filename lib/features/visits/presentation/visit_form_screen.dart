@@ -12,7 +12,11 @@ import '../../../l10n/app_localizations.dart';
 import '../../plan/domain/checkup_rule.dart';
 import '../../plan/presentation/plan_providers.dart';
 import '../domain/visit.dart';
+import '../domain/visit_attachment.dart';
+import 'attachment_picker.dart';
+import 'attachment_viewer_screen.dart';
 import 'visits_providers.dart';
+import 'widgets/visit_attachments_section.dart';
 
 /// 10 · Новый визит / редактирование визита.
 ///
@@ -135,6 +139,13 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
   };
   bool _saving = false;
 
+  /// Сохранённые файлы, которые остаются; убранные — удалятся при сохранении.
+  late final List<VisitAttachment> _stored = [...?_initial?.attachments];
+  final List<VisitAttachment> _removed = [];
+
+  /// Новые файлы; загрузятся при сохранении.
+  final List<AttachmentUpload> _pending = [];
+
   CheckupRule? get _rule {
     for (final r in widget.rules) {
       if (r.id == _selection) return r;
@@ -162,6 +173,75 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
     if (picked != null) setState(() => _date = dateOnly(picked));
   }
 
+  Future<void> _addAttachment() async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final picker = ref.read(attachmentPickerProvider);
+
+    final source = await showModalBottomSheet<AttachmentSource>(
+      context: context,
+      useRootNavigator: true,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (source, icon, label) in [
+              (
+                AttachmentSource.camera,
+                Icons.photo_camera_outlined,
+                l10n.attachCamera,
+              ),
+              (
+                AttachmentSource.gallery,
+                Icons.photo_library_outlined,
+                l10n.attachGallery,
+              ),
+              (
+                AttachmentSource.pdf,
+                Icons.picture_as_pdf_outlined,
+                l10n.attachPdf,
+              ),
+            ])
+              ListTile(
+                leading: Icon(icon),
+                title: Text(label),
+                onTap: () => Navigator.pop(context, source),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (source == null) return;
+
+    final AttachmentUpload? file;
+    try {
+      file = await picker.pick(source);
+    } catch (_) {
+      // Нет доступа к камере/галерее или сбой плагина.
+      messenger.showSnackBar(SnackBar(content: Text(l10n.attachPickError)));
+      return;
+    }
+    if (file == null || !mounted) return;
+
+    final problem = validateAttachment(
+      file,
+      currentCount: _stored.length + _pending.length,
+    );
+    if (problem != null) {
+      final message = switch (problem) {
+        AttachmentProblem.unsupported => l10n.attachUnsupported,
+        AttachmentProblem.tooLarge => l10n.attachTooLarge(
+          maxAttachmentBytes ~/ (1024 * 1024),
+        ),
+        AttachmentProblem.tooMany => l10n.attachTooMany(maxAttachmentsPerVisit),
+      };
+      messenger.showSnackBar(SnackBar(content: Text(message)));
+      return;
+    }
+    setState(() => _pending.add(file!));
+  }
+
   String? _text(TextEditingController c) {
     final v = c.text.trim();
     return v.isEmpty ? null : v;
@@ -174,7 +254,7 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
     final specialty = rule?.title ?? _specialtyName.text.trim();
     final notifier = ref.read(visitsControllerProvider.notifier);
     final messenger = ScaffoldMessenger.of(context);
-    final errorText = AppLocalizations.of(context).commonSaveError;
+    final l10n = AppLocalizations.of(context);
 
     setState(() => _saving = true);
     try {
@@ -189,6 +269,7 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
             clinic: _text(_clinic),
             conclusion: _text(_conclusion),
           ),
+          files: [..._pending],
         );
       } else {
         await notifier.save(
@@ -200,11 +281,17 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
             clinic: _text(_clinic),
             conclusion: _text(_conclusion),
           ),
+          added: [..._pending],
+          removed: [..._removed],
         );
       }
       if (mounted) context.pop();
+    } on AttachmentsNotSavedException {
+      // Визит сохранён; журнал уже показывает, какие файлы прикрепились.
+      messenger.showSnackBar(SnackBar(content: Text(l10n.attachNotSaved)));
+      if (mounted) context.pop();
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(errorText)));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.commonSaveError)));
       if (mounted) setState(() => _saving = false);
     }
   }
@@ -309,6 +396,32 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
                     alignLabelWithHint: true,
                   ),
                 ),
+                const SizedBox(height: 14),
+                VisitAttachmentsSection(
+                  stored: _stored,
+                  pending: _pending,
+                  onAdd: _saving ? null : _addAttachment,
+                  onOpenStored: (a) => AttachmentViewerScreen.open(
+                    context,
+                    AttachmentViewerScreen.stored(attachment: a),
+                  ),
+                  onOpenPending: (f) => AttachmentViewerScreen.open(
+                    context,
+                    AttachmentViewerScreen.local(
+                      fileName: f.fileName,
+                      bytes: f.bytes,
+                    ),
+                  ),
+                  onRemoveStored: _saving
+                      ? null
+                      : (a) => setState(() {
+                          _stored.remove(a);
+                          _removed.add(a);
+                        }),
+                  onRemovePending: _saving
+                      ? null
+                      : (f) => setState(() => _pending.remove(f)),
+                ),
                 if (rule != null) ...[
                   const SizedBox(height: 14),
                   GlassCard(
@@ -363,7 +476,12 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
             child: FilledButton(
               key: const Key('visit-save'),
               onPressed: _saving ? null : _save,
-              child: Text(l10n.visitSave),
+              child: _saving
+                  ? const SizedBox.square(
+                      dimension: 22,
+                      child: CircularProgressIndicator(strokeWidth: 2.5),
+                    )
+                  : Text(l10n.visitSave),
             ),
           ),
         ],

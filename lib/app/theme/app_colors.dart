@@ -13,6 +13,9 @@ abstract final class AppColors {
   /// Линии сетки графиков.
   static const chartGrid = Color(0xFFD9E3F5);
 
+  /// Пунктирная рамка кнопки «Прикрепить».
+  static const attachBorder = Color(0xFF6F8FCB);
+
   /// Линия ленты в журнале визитов.
   static const timeline = Color(0xFF8FB0EA);
 

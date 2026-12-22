@@ -87,7 +87,7 @@ final class VisitsControllerProvider
   VisitsController create() => VisitsController();
 }
 
-String _$visitsControllerHash() => r'b72acf3b47ba1bb9db8eecccb92ba4d9d41a8500';
+String _$visitsControllerHash() => r'6fb62b60910c54f44a12f5b392bcff2a21cd466e';
 
 /// Журнал визитов, отсортированный от новых к старым.
 
@@ -185,4 +185,87 @@ final class VisitByIdFamily extends $Family
 
   @override
   String toString() => r'visitByIdProvider';
+}
+
+/// Содержимое файла для просмотра; освобождается, когда экран закрыт.
+
+@ProviderFor(attachmentBytes)
+final attachmentBytesProvider = AttachmentBytesFamily._();
+
+/// Содержимое файла для просмотра; освобождается, когда экран закрыт.
+
+final class AttachmentBytesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Uint8List>,
+          Uint8List,
+          FutureOr<Uint8List>
+        >
+    with $FutureModifier<Uint8List>, $FutureProvider<Uint8List> {
+  /// Содержимое файла для просмотра; освобождается, когда экран закрыт.
+  AttachmentBytesProvider._({
+    required AttachmentBytesFamily super.from,
+    required VisitAttachment super.argument,
+  }) : super(
+         retry: null,
+         name: r'attachmentBytesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$attachmentBytesHash();
+
+  @override
+  String toString() {
+    return r'attachmentBytesProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<Uint8List> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Uint8List> create(Ref ref) {
+    final argument = this.argument as VisitAttachment;
+    return attachmentBytes(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is AttachmentBytesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$attachmentBytesHash() => r'5b2aa69bed662151ebdbb4bbcfb278b2afa894b0';
+
+/// Содержимое файла для просмотра; освобождается, когда экран закрыт.
+
+final class AttachmentBytesFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<Uint8List>, VisitAttachment> {
+  AttachmentBytesFamily._()
+    : super(
+        retry: null,
+        name: r'attachmentBytesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Содержимое файла для просмотра; освобождается, когда экран закрыт.
+
+  AttachmentBytesProvider call(VisitAttachment attachment) =>
+      AttachmentBytesProvider._(argument: attachment, from: this);
+
+  @override
+  String toString() => r'attachmentBytesProvider';
 }

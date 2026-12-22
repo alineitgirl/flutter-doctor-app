@@ -1104,6 +1104,96 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Выйти'**
   String get authSignOut;
+
+  /// No description provided for @visitAttach.
+  ///
+  /// In ru, this message translates to:
+  /// **'Прикрепить заключение или снимок'**
+  String get visitAttach;
+
+  /// No description provided for @attachCamera.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сфотографировать'**
+  String get attachCamera;
+
+  /// No description provided for @attachGallery.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать фото'**
+  String get attachGallery;
+
+  /// No description provided for @attachPdf.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выбрать PDF'**
+  String get attachPdf;
+
+  /// No description provided for @attachRemove.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать файл {name}'**
+  String attachRemove(String name);
+
+  /// No description provided for @attachPending.
+  ///
+  /// In ru, this message translates to:
+  /// **'Загрузится при сохранении · {size}'**
+  String attachPending(String size);
+
+  /// No description provided for @attachSizeKb.
+  ///
+  /// In ru, this message translates to:
+  /// **'{kb} КБ'**
+  String attachSizeKb(int kb);
+
+  /// No description provided for @attachSizeMb.
+  ///
+  /// In ru, this message translates to:
+  /// **'{mb} МБ'**
+  String attachSizeMb(String mb);
+
+  /// No description provided for @attachUnsupported.
+  ///
+  /// In ru, this message translates to:
+  /// **'Можно прикрепить фото (JPG, PNG, HEIC) или PDF'**
+  String get attachUnsupported;
+
+  /// No description provided for @attachTooLarge.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл больше {mb} МБ'**
+  String attachTooLarge(int mb);
+
+  /// No description provided for @attachTooMany.
+  ///
+  /// In ru, this message translates to:
+  /// **'К визиту можно прикрепить не больше {count} файлов'**
+  String attachTooMany(int count);
+
+  /// No description provided for @attachPickError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось выбрать файл. Проверьте доступ к камере и фото'**
+  String get attachPickError;
+
+  /// No description provided for @attachNotSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Визит сохранён, но часть файлов не загрузилась. Откройте визит и прикрепите их снова'**
+  String get attachNotSaved;
+
+  /// No description provided for @attachOpenError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось открыть файл'**
+  String get attachOpenError;
+
+  /// No description provided for @attachNotFound.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл не найден в хранилище'**
+  String get attachNotFound;
 }
 
 class _AppLocalizationsDelegate

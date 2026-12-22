@@ -1,5 +1,9 @@
+import 'dart:typed_data';
+
+import '../../../core/errors/failure.dart';
 import '../../../core/utils/date_utils.dart';
 import '../domain/visit.dart';
+import '../domain/visit_attachment.dart';
 import '../domain/visits_repository.dart';
 
 /// Демо-журнал до подключения Supabase; изменения живут в памяти.
@@ -27,7 +31,14 @@ class DemoVisitsRepository implements VisitsRepository {
       doctor: doctor,
       clinic: clinic,
       conclusion: conclusion,
-      attachments: attachments,
+      attachments: [
+        for (final name in attachments)
+          VisitAttachment(
+            id: 'demo-$ruleId-$name',
+            fileName: name,
+            storagePath: 'demo/demo-$ruleId/$name',
+          ),
+      ],
     );
 
     _visits.addAll([
@@ -96,6 +107,10 @@ class DemoVisitsRepository implements VisitsRepository {
 
   final DateTime Function() clock;
   final List<Visit> _visits = [];
+
+  /// Содержимое файлов, загруженных в этом сеансе. У демо-вложений файлов
+  /// нет — как у записей из seed без объектов в Storage.
+  final Map<String, Uint8List> _files = {};
   int _nextId = 1;
 
   @override
@@ -111,7 +126,6 @@ class DemoVisitsRepository implements VisitsRepository {
       doctor: draft.doctor,
       clinic: draft.clinic,
       conclusion: draft.conclusion,
-      attachments: draft.attachments,
     );
     _visits.add(visit);
     return visit;
@@ -121,12 +135,62 @@ class DemoVisitsRepository implements VisitsRepository {
   Future<Visit> update(Visit visit) async {
     final i = _visits.indexWhere((v) => v.id == visit.id);
     if (i < 0) throw StateError('Visit ${visit.id} not found');
-    final saved = visit.copyWith(date: dateOnly(visit.date));
+    // Как в Supabase: вложения меняются только своими методами.
+    final saved = visit.copyWith(
+      date: dateOnly(visit.date),
+      attachments: _visits[i].attachments,
+    );
     _visits[i] = saved;
     return saved;
   }
 
   @override
-  Future<void> delete(String id) async =>
-      _visits.removeWhere((v) => v.id == id);
+  Future<void> delete(String id) async {
+    for (final v in _visits.where((v) => v.id == id)) {
+      for (final a in v.attachments) {
+        _files.remove(a.id);
+      }
+    }
+    _visits.removeWhere((v) => v.id == id);
+  }
+
+  void _updateAttachments(
+    String visitId,
+    List<VisitAttachment> Function(List<VisitAttachment>) change,
+  ) {
+    final i = _visits.indexWhere((v) => v.id == visitId);
+    if (i < 0) throw StateError('Visit $visitId not found');
+    _visits[i] = _visits[i].copyWith(
+      attachments: change(_visits[i].attachments),
+    );
+  }
+
+  @override
+  Future<VisitAttachment> addAttachment(
+    String visitId,
+    AttachmentUpload file,
+  ) async {
+    final attachment = VisitAttachment(
+      id: 'file-${_nextId++}',
+      fileName: file.fileName,
+      storagePath: 'demo/$visitId/${file.fileName}',
+    );
+    _updateAttachments(visitId, (list) => [...list, attachment]);
+    _files[attachment.id] = file.bytes;
+    return attachment;
+  }
+
+  @override
+  Future<void> deleteAttachment(VisitAttachment attachment) async {
+    for (final v in _visits) {
+      if (v.attachments.contains(attachment)) {
+        _updateAttachments(v.id, (list) => [...list]..remove(attachment));
+      }
+    }
+    _files.remove(attachment.id);
+  }
+
+  @override
+  Future<Uint8List> downloadAttachment(VisitAttachment attachment) async =>
+      _files[attachment.id] ?? (throw const NotFoundFailure());
 }

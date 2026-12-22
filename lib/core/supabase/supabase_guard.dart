@@ -23,7 +23,9 @@ Future<T> guardSupabase<T>(Future<T> Function() body) async {
   } on PostgrestException catch (e) {
     throw UnknownFailure(e.code);
   } on StorageException catch (e) {
-    throw UnknownFailure(e.statusCode);
+    throw e.statusCode == '404'
+        ? const NotFoundFailure()
+        : UnknownFailure(e.statusCode);
   } on Exception {
     throw const NetworkFailure();
   }

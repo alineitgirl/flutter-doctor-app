@@ -685,4 +685,64 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get authSignOut => 'Ieșire';
+
+  @override
+  String get visitAttach => 'Atașați concluzia sau o imagine';
+
+  @override
+  String get attachCamera => 'Fotografiați';
+
+  @override
+  String get attachGallery => 'Alegeți o fotografie';
+
+  @override
+  String get attachPdf => 'Alegeți un PDF';
+
+  @override
+  String attachRemove(String name) {
+    return 'Eliminați fișierul $name';
+  }
+
+  @override
+  String attachPending(String size) {
+    return 'Se va încărca la salvare · $size';
+  }
+
+  @override
+  String attachSizeKb(int kb) {
+    return '$kb KB';
+  }
+
+  @override
+  String attachSizeMb(String mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get attachUnsupported =>
+      'Puteți atașa fotografii (JPG, PNG, HEIC) sau PDF';
+
+  @override
+  String attachTooLarge(int mb) {
+    return 'Fișierul depășește $mb MB';
+  }
+
+  @override
+  String attachTooMany(int count) {
+    return 'La o vizită se pot atașa cel mult $count fișiere';
+  }
+
+  @override
+  String get attachPickError =>
+      'Fișierul nu a putut fi ales. Verificați accesul la cameră și fotografii';
+
+  @override
+  String get attachNotSaved =>
+      'Vizita a fost salvată, dar unele fișiere nu s-au încărcat. Deschideți vizita și atașați-le din nou';
+
+  @override
+  String get attachOpenError => 'Fișierul nu a putut fi deschis';
+
+  @override
+  String get attachNotFound => 'Fișierul nu a fost găsit în stocare';
 }

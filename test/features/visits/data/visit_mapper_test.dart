@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:health_app/features/visits/data/visit_mapper.dart';
 import 'package:health_app/features/visits/domain/visit.dart';
+import 'package:health_app/features/visits/domain/visit_attachment.dart';
 
 void main() {
   test('visit from row with attachments', () {
@@ -13,8 +14,12 @@ void main() {
       'clinic': 'Поликлиника №2',
       'conclusion': null,
       'visit_attachments': [
-        {'file_name': 'a.pdf'},
-        {'file_name': 'b.jpg'},
+        {
+          'id': 'f1',
+          'file_name': 'Заключение.pdf',
+          'storage_path': 'u/v1/f1.pdf',
+        },
+        {'id': 'f2', 'file_name': 'b.jpg', 'storage_path': 'u/v1/f2.jpg'},
       ],
     });
 
@@ -27,7 +32,18 @@ void main() {
         specialty: 'Терапевт',
         doctor: 'Н. Попеску',
         clinic: 'Поликлиника №2',
-        attachments: const ['a.pdf', 'b.jpg'],
+        attachments: const [
+          VisitAttachment(
+            id: 'f1',
+            fileName: 'Заключение.pdf',
+            storagePath: 'u/v1/f1.pdf',
+          ),
+          VisitAttachment(
+            id: 'f2',
+            fileName: 'b.jpg',
+            storagePath: 'u/v1/f2.jpg',
+          ),
+        ],
       ),
     );
   });
@@ -48,6 +64,18 @@ void main() {
     expect(visit.attachments, isEmpty);
   });
 
+  test('storage path starts with the owner and the visit', () {
+    expect(
+      attachmentStoragePath(
+        userId: 'u1',
+        visitId: 'v1',
+        attachmentId: 'a1',
+        fileName: 'Снимок зуба.JPG',
+      ),
+      'u1/v1/a1.jpg',
+    );
+  });
+
   test('draft to row has no id, user or attachments', () {
     final row = visitDraftToRow(
       VisitDraft(
@@ -55,7 +83,6 @@ void main() {
         ruleId: 'ophthalmologist',
         specialty: 'Окулист',
         conclusion: 'Норма',
-        attachments: const ['x.jpg'],
       ),
     );
 

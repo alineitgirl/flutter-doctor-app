@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(22);
+select plan(26);
 
 -- Два пользователя; профили создаёт триггер.
 insert into auth.users (id, aud, role, email, raw_user_meta_data)
@@ -22,7 +22,15 @@ set local request.jwt.claims = '{"sub": "11111111-1111-4111-8111-111111111111", 
 insert into public.visits (id, date, rule_id, specialty)
 values ('aaaaaaaa-0000-4000-8000-000000000001', current_date, 'therapist', 'Терапевт');
 insert into public.visit_attachments (visit_id, storage_path, file_name)
-values ('aaaaaaaa-0000-4000-8000-000000000001', '11111111-1111-4111-8111-111111111111/x.pdf', 'x.pdf');
+values (
+  'aaaaaaaa-0000-4000-8000-000000000001',
+  '11111111-1111-4111-8111-111111111111/aaaaaaaa-0000-4000-8000-000000000001/x.pdf',
+  'x.pdf'
+);
+
+-- Файл в своей папке бакета.
+insert into storage.objects (bucket_id, name)
+values ('visit-files', '11111111-1111-4111-8111-111111111111/aaaaaaaa-0000-4000-8000-000000000001/x.pdf');
 insert into public.lab_reports (id, title, taken_at)
 values ('aaaaaaaa-0000-4000-8000-000000000002', 'ОАК', current_date);
 insert into public.lab_measurements (indicator_id, value, taken_at, report_id)
@@ -33,6 +41,11 @@ insert into public.intake_marks (medication_id, date, time)
 values ('aaaaaaaa-0000-4000-8000-000000000003', current_date, '09:00');
 
 select is((select count(*)::int from public.visits), 1, 'A sees own visit');
+select throws_ok(
+  $$insert into public.visit_attachments (visit_id, storage_path, file_name)
+    values ('aaaaaaaa-0000-4000-8000-000000000001', 'someone-else/x.pdf', 'x.pdf')$$,
+  '23514', null, 'attachment path must start with owner and visit'
+);
 select is((select count(*)::int from public.checkup_rules), 11, 'A reads checkup rules');
 select is((select count(*)::int from public.lab_indicators), 8, 'A reads lab indicators');
 select is(
@@ -51,6 +64,15 @@ select is((select count(*)::int from public.lab_measurements), 0, 'B does not se
 select is((select count(*)::int from public.medications), 0, 'B does not see medications of A');
 select is((select count(*)::int from public.intake_marks), 0, 'B does not see intake marks of A');
 select is((select count(*)::int from public.profiles), 1, 'B sees only own profile');
+select is(
+  (select count(*)::int from storage.objects where bucket_id = 'visit-files'),
+  0, 'B does not see files of A'
+);
+select throws_ok(
+  $$insert into storage.objects (bucket_id, name)
+    values ('visit-files', '11111111-1111-4111-8111-111111111111/aaaaaaaa-0000-4000-8000-000000000001/evil.pdf')$$,
+  '42501', null, 'B cannot upload into the folder of A'
+);
 
 update public.visits set conclusion = 'hacked';
 delete from public.medications;
@@ -89,6 +111,10 @@ set local request.jwt.claims = '{"sub": "11111111-1111-4111-8111-111111111111", 
 
 select is((select conclusion from public.visits limit 1), null, 'update by B had no effect');
 select is((select count(*)::int from public.medications), 1, 'delete by B had no effect');
+select is(
+  (select count(*)::int from storage.objects where bucket_id = 'visit-files'),
+  1, 'A sees own file'
+);
 
 -- Удаление пользователя удаляет все его данные.
 reset role;
