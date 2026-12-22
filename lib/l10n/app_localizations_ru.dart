@@ -565,4 +565,120 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get validationNumber => 'Введите число больше нуля';
+
+  @override
+  String get onboardingTitle => 'Здоровье под контролем';
+
+  @override
+  String get onboardingBody =>
+      'Напоминания об осмотрах, анализы с графиками и лекарства: всё в одном приложении, а данные защищены.';
+
+  @override
+  String get onboardingStart => 'Начать';
+
+  @override
+  String get onboardingHaveAccount => 'У меня уже есть аккаунт';
+
+  @override
+  String get onboardingCardBlood => 'Анализ крови';
+
+  @override
+  String get onboardingCardBloodStatus => 'В порядке';
+
+  @override
+  String get onboardingCardD3 => 'Витамин D3';
+
+  @override
+  String get onboardingCardD3Time => 'Сегодня, 09:00';
+
+  @override
+  String get onboardingCardDentist => 'Стоматолог';
+
+  @override
+  String get onboardingCardDentistStatus => 'Через 2 недели';
+
+  @override
+  String get loginTitle => 'С возвращением';
+
+  @override
+  String get loginSubtitle => 'Войдите, чтобы увидеть свой план осмотров';
+
+  @override
+  String get signUpTitle => 'Создать аккаунт';
+
+  @override
+  String get signUpSubtitle =>
+      'Аккаунт нужен, чтобы данные хранились защищённо';
+
+  @override
+  String get authName => 'Имя';
+
+  @override
+  String get authEmail => 'Эл. почта';
+
+  @override
+  String get authPassword => 'Пароль';
+
+  @override
+  String get authShowPassword => 'Показать пароль';
+
+  @override
+  String get authHidePassword => 'Скрыть пароль';
+
+  @override
+  String get authSignIn => 'Войти';
+
+  @override
+  String get authSignUp => 'Создать аккаунт';
+
+  @override
+  String get authNoAccount => 'Нет аккаунта?';
+
+  @override
+  String get authCreate => 'Создать';
+
+  @override
+  String get authHaveAccount => 'Уже есть аккаунт?';
+
+  @override
+  String get authToSignIn => 'Войти';
+
+  @override
+  String get authForgot => 'Забыли пароль?';
+
+  @override
+  String get authResetTitle => 'Сброс пароля';
+
+  @override
+  String get authResetBody => 'Отправим ссылку для сброса на эту почту.';
+
+  @override
+  String get authResetSend => 'Отправить';
+
+  @override
+  String get authResetSent => 'Письмо отправлено, проверьте почту';
+
+  @override
+  String get authErrorInvalidCredentials => 'Неверная почта или пароль';
+
+  @override
+  String get authErrorEmailTaken => 'Аккаунт с этой почтой уже есть';
+
+  @override
+  String get authErrorUnknown => 'Не получилось, попробуйте ещё раз';
+
+  @override
+  String get errorNetwork =>
+      'Нет связи с сервером. Проверьте интернет и попробуйте снова';
+
+  @override
+  String get validationEmail => 'Введите корректную почту';
+
+  @override
+  String validationPasswordShort(int min) {
+    return 'Не меньше $min символов';
+  }
+
+  @override
+  String get authSignOut => 'Выйти';
 }

@@ -40,7 +40,8 @@ class VisitsScreen extends ConsumerWidget {
               child: visits.when(
                 data: (list) => _VisitsList(visits: list),
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, _) => ErrorView(
+                error: (e, _) => ErrorView(
+                  error: e,
                   onRetry: () => ref.invalidate(visitsControllerProvider),
                 ),
               ),

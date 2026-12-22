@@ -8,13 +8,17 @@ part of 'meds_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Пересоздаётся при смене пользователя, вместе с ним — данные в памяти.
 
 @ProviderFor(medsRepository)
 final medsRepositoryProvider = MedsRepositoryProvider._();
 
+/// Пересоздаётся при смене пользователя, вместе с ним — данные в памяти.
+
 final class MedsRepositoryProvider
     extends $FunctionalProvider<MedsRepository, MedsRepository, MedsRepository>
     with $Provider<MedsRepository> {
+  /// Пересоздаётся при смене пользователя, вместе с ним — данные в памяти.
   MedsRepositoryProvider._()
     : super(
         from: null,
@@ -48,7 +52,7 @@ final class MedsRepositoryProvider
   }
 }
 
-String _$medsRepositoryHash() => r'8b711ae73aab41148f4dde4fe6f91241ab821c31';
+String _$medsRepositoryHash() => r'a381fea9b03d11658b67ecb6c1fee87179e9b7e8';
 
 /// Лекарства и отметки приёма; изменения сначала применяются локально.
 

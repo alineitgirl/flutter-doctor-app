@@ -1,8 +1,12 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/config/env.dart';
+import '../../../core/supabase/supabase_providers.dart';
+import '../../auth/presentation/auth_providers.dart';
 import '../../../core/providers/clock_provider.dart';
 import '../data/demo_labs_repository.dart';
+import '../data/supabase_labs_repository.dart';
 import '../domain/lab_indicator.dart';
 import '../domain/lab_measurement.dart';
 import '../domain/labs_calculator.dart';
@@ -11,10 +15,14 @@ import '../domain/labs_repository.dart';
 part 'labs_providers.freezed.dart';
 part 'labs_providers.g.dart';
 
-// TODO(supabase): заменить демо-реализацию на SupabaseLabsRepository.
+/// Пересоздаётся при смене пользователя, вместе с ним — данные в памяти.
 @Riverpod(keepAlive: true)
-LabsRepository labsRepository(Ref ref) =>
-    DemoLabsRepository(clock: ref.watch(clockProvider));
+LabsRepository labsRepository(Ref ref) {
+  ref.watch(currentUserIdProvider);
+  return Env.hasSupabase
+      ? SupabaseLabsRepository(ref.watch(supabaseClientProvider))
+      : DemoLabsRepository(clock: ref.watch(clockProvider));
+}
 
 /// Все данные анализов одним снимком.
 @freezed

@@ -1,9 +1,13 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/config/env.dart';
+import '../../../core/supabase/supabase_providers.dart';
+import '../../auth/presentation/auth_providers.dart';
 import '../../../core/providers/clock_provider.dart';
 import '../../visits/domain/visits_calculator.dart';
 import '../../visits/presentation/visits_providers.dart';
 import '../data/demo_plan_repository.dart';
+import '../data/supabase_plan_repository.dart';
 import '../domain/checkup_rule.dart';
 import '../domain/plan_calculator.dart';
 import '../domain/plan_item.dart';
@@ -12,9 +16,14 @@ import '../domain/plan_status.dart';
 
 part 'plan_providers.g.dart';
 
-// TODO(supabase): заменить демо-реализацию на SupabasePlanRepository.
 @Riverpod(keepAlive: true)
-PlanRepository planRepository(Ref ref) => const DemoPlanRepository();
+PlanRepository planRepository(Ref ref) {
+  // Справочник общий, но доступен только вошедшим (RLS): перечитываем после входа.
+  ref.watch(currentUserIdProvider);
+  return Env.hasSupabase
+      ? SupabasePlanRepository(ref.watch(supabaseClientProvider))
+      : const DemoPlanRepository();
+}
 
 /// Справочник правил плана (специальности в форме визита).
 @riverpod

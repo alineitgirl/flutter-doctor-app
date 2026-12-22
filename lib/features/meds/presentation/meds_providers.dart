@@ -1,8 +1,12 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/config/env.dart';
+import '../../../core/supabase/supabase_providers.dart';
+import '../../auth/presentation/auth_providers.dart';
 import '../../../core/providers/clock_provider.dart';
 import '../../../core/utils/date_utils.dart';
 import '../data/demo_meds_repository.dart';
+import '../data/supabase_meds_repository.dart';
 import '../domain/dose_slot.dart';
 import '../domain/intake_mark.dart';
 import '../domain/medication.dart';
@@ -13,10 +17,14 @@ part 'meds_providers.g.dart';
 
 typedef MedsState = ({List<Medication> meds, List<IntakeMark> marks});
 
-// TODO(supabase): заменить демо-реализацию на SupabaseMedsRepository.
+/// Пересоздаётся при смене пользователя, вместе с ним — данные в памяти.
 @Riverpod(keepAlive: true)
-MedsRepository medsRepository(Ref ref) =>
-    DemoMedsRepository(clock: ref.watch(clockProvider));
+MedsRepository medsRepository(Ref ref) {
+  ref.watch(currentUserIdProvider);
+  return Env.hasSupabase
+      ? SupabaseMedsRepository(ref.watch(supabaseClientProvider))
+      : DemoMedsRepository(clock: ref.watch(clockProvider));
+}
 
 /// Лекарства и отметки приёма; изменения сначала применяются локально.
 @Riverpod(keepAlive: true)

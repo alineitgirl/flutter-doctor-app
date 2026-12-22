@@ -57,7 +57,8 @@ class IndicatorScreen extends ConsumerWidget {
                         series: d.series,
                       ),
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, _) => ErrorView(
+                error: (e, _) => ErrorView(
+                  error: e,
                   onRetry: () => ref.invalidate(labsControllerProvider),
                 ),
               ),

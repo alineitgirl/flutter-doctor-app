@@ -25,6 +25,12 @@ abstract final class AppColors {
   static const gold = Color(0xFFC9A45C);
   static const ringTrack = Color(0xFFDCE6F8);
 
+  /// Рамка полей ввода на белом листе (экраны входа).
+  static const fieldBorder = Color(0xFF8093B8);
+
+  /// Неактивные точки индикатора страниц.
+  static const dotInactive = Color(0xFFB9C8E4);
+
   /// Вторичный текст на градиентной шапке.
   static const onBrandMuted = Color(0xFFDCE8FF);
 

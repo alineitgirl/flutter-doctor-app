@@ -8,13 +8,17 @@ part of 'labs_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Пересоздаётся при смене пользователя, вместе с ним — данные в памяти.
 
 @ProviderFor(labsRepository)
 final labsRepositoryProvider = LabsRepositoryProvider._();
 
+/// Пересоздаётся при смене пользователя, вместе с ним — данные в памяти.
+
 final class LabsRepositoryProvider
     extends $FunctionalProvider<LabsRepository, LabsRepository, LabsRepository>
     with $Provider<LabsRepository> {
+  /// Пересоздаётся при смене пользователя, вместе с ним — данные в памяти.
   LabsRepositoryProvider._()
     : super(
         from: null,
@@ -48,7 +52,7 @@ final class LabsRepositoryProvider
   }
 }
 
-String _$labsRepositoryHash() => r'c4189f8228f5d5d72e5be1e043c8e191cbaa4b8e';
+String _$labsRepositoryHash() => r'18692d569a2a36a309e276e6266380ef00ef261c';
 
 @ProviderFor(LabsController)
 final labsControllerProvider = LabsControllerProvider._();

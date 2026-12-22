@@ -28,8 +28,10 @@ class PlanScreen extends ConsumerWidget {
       body: overview.when(
         data: (plan) => _PlanContent(plan: plan),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) =>
-            ErrorView(onRetry: () => ref.invalidate(planOverviewProvider)),
+        error: (e, _) => ErrorView(
+          error: e,
+          onRetry: () => ref.invalidate(planOverviewProvider),
+        ),
       ),
     );
   }

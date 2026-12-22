@@ -1,17 +1,25 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/config/env.dart';
+import '../../../core/supabase/supabase_providers.dart';
+import '../../auth/presentation/auth_providers.dart';
 import '../../../core/providers/clock_provider.dart';
 import '../data/demo_visits_repository.dart';
+import '../data/supabase_visits_repository.dart';
 import '../domain/visit.dart';
 import '../domain/visits_calculator.dart';
 import '../domain/visits_repository.dart';
 
 part 'visits_providers.g.dart';
 
-// TODO(supabase): заменить демо-реализацию на SupabaseVisitsRepository.
+/// Пересоздаётся при смене пользователя, вместе с ним — журнал в памяти.
 @Riverpod(keepAlive: true)
-VisitsRepository visitsRepository(Ref ref) =>
-    DemoVisitsRepository(clock: ref.watch(clockProvider));
+VisitsRepository visitsRepository(Ref ref) {
+  ref.watch(currentUserIdProvider);
+  return Env.hasSupabase
+      ? SupabaseVisitsRepository(ref.watch(supabaseClientProvider))
+      : DemoVisitsRepository(clock: ref.watch(clockProvider));
+}
 
 /// Журнал визитов, отсортированный от новых к старым.
 @Riverpod(keepAlive: true)

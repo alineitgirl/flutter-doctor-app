@@ -342,5 +342,49 @@
     }
   },
   "indicatorNotFound": "Показатель не найден",
-  "validationNumber": "Введите число больше нуля"
+  "validationNumber": "Введите число больше нуля",
+  "onboardingTitle": "Здоровье под контролем",
+  "onboardingBody": "Напоминания об осмотрах, анализы с графиками и лекарства: всё в одном приложении, а данные защищены.",
+  "onboardingStart": "Начать",
+  "onboardingHaveAccount": "У меня уже есть аккаунт",
+  "onboardingCardBlood": "Анализ крови",
+  "onboardingCardBloodStatus": "В порядке",
+  "onboardingCardD3": "Витамин D3",
+  "onboardingCardD3Time": "Сегодня, 09:00",
+  "onboardingCardDentist": "Стоматолог",
+  "onboardingCardDentistStatus": "Через 2 недели",
+  "loginTitle": "С возвращением",
+  "loginSubtitle": "Войдите, чтобы увидеть свой план осмотров",
+  "signUpTitle": "Создать аккаунт",
+  "signUpSubtitle": "Аккаунт нужен, чтобы данные хранились защищённо",
+  "authName": "Имя",
+  "authEmail": "Эл. почта",
+  "authPassword": "Пароль",
+  "authShowPassword": "Показать пароль",
+  "authHidePassword": "Скрыть пароль",
+  "authSignIn": "Войти",
+  "authSignUp": "Создать аккаунт",
+  "authNoAccount": "Нет аккаунта?",
+  "authCreate": "Создать",
+  "authHaveAccount": "Уже есть аккаунт?",
+  "authToSignIn": "Войти",
+  "authForgot": "Забыли пароль?",
+  "authResetTitle": "Сброс пароля",
+  "authResetBody": "Отправим ссылку для сброса на эту почту.",
+  "authResetSend": "Отправить",
+  "authResetSent": "Письмо отправлено, проверьте почту",
+  "authErrorInvalidCredentials": "Неверная почта или пароль",
+  "authErrorEmailTaken": "Аккаунт с этой почтой уже есть",
+  "authErrorUnknown": "Не получилось, попробуйте ещё раз",
+  "errorNetwork": "Нет связи с сервером. Проверьте интернет и попробуйте снова",
+  "validationEmail": "Введите корректную почту",
+  "validationPasswordShort": "Не меньше {min} символов",
+  "@validationPasswordShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "authSignOut": "Выйти"
 }

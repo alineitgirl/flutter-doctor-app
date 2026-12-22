@@ -116,9 +116,21 @@ dart run build_runner build --delete-conflicting-outputs   # freezed / json / ri
 flutter gen-l10n
 flutter analyze
 flutter test
-flutter run
-supabase start | supabase db reset | supabase functions serve   # локальный Supabase (если установлен CLI)
+flutter run                                       # без ключей: демо-данные в памяти
 ```
+
+Локальный Supabase (Docker Desktop должен быть запущен, CLI через npx):
+
+```bash
+npx supabase start            # API :54321, Studio :54323, Mailpit :54324
+npx supabase db reset         # миграции + seed (demo@health.local / demo12345)
+npx supabase test db          # pgTAP-тесты RLS (supabase/tests)
+npx supabase status -o env    # URL и publishable key для .env.json
+adb reverse tcp:54321 tcp:54321                    # телефон по USB видит 127.0.0.1:54321
+flutter run --dart-define-from-file=.env.json      # шаблон: env.example.json
+```
+
+**Миграции, `db reset`, `supabase start/stop` и любые команды, меняющие БД, запускает только пользователь.** Claude пишет SQL-файлы в `supabase/` и предлагает команды.
 
 Перед тем как считать задачу готовой: `flutter analyze` без ошибок и `flutter test` зелёный.
 

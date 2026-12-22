@@ -32,8 +32,10 @@ class MedsScreen extends ConsumerWidget {
       body: meds.when(
         data: (state) => _MedsContent(state: state),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) =>
-            ErrorView(onRetry: () => ref.invalidate(medsControllerProvider)),
+        error: (e, _) => ErrorView(
+          error: e,
+          onRetry: () => ref.invalidate(medsControllerProvider),
+        ),
       ),
       floatingActionButton: meds.hasValue
           ? GradientFab(

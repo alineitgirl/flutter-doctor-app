@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:health_app/app/app.dart';
@@ -11,10 +12,13 @@ final testNow = DateTime(2026, 12, 17, 12);
 
 /// Приложение целиком на [location], фиксированная дата [testNow],
 /// экран телефона 390×844 как на макетах.
+///
+/// [overrides] — дополнительные подмены провайдеров (например, вход).
 Future<ProviderContainer> pumpAppAt(
   WidgetTester tester,
-  String location,
-) async {
+  String location, {
+  List<Override> overrides = const [],
+}) async {
   GoogleFonts.config.allowRuntimeFetching = false;
   tester.view
     ..physicalSize = const Size(1170, 2532)
@@ -22,7 +26,7 @@ Future<ProviderContainer> pumpAppAt(
   addTearDown(tester.view.reset);
 
   final container = ProviderContainer(
-    overrides: [clockProvider.overrideWithValue(() => testNow)],
+    overrides: [clockProvider.overrideWithValue(() => testNow), ...overrides],
   );
   addTearDown(container.dispose);
 

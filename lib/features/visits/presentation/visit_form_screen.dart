@@ -34,6 +34,7 @@ class VisitFormScreen extends ConsumerWidget {
     Widget body() {
       if (rules.hasError || visit.hasError) {
         return ErrorView(
+          error: rules.error ?? visit.error,
           onRetry: () {
             ref.invalidate(planRulesProvider);
             if (id != null) ref.invalidate(visitByIdProvider(id));

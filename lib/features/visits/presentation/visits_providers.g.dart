@@ -8,9 +8,12 @@ part of 'visits_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Пересоздаётся при смене пользователя, вместе с ним — журнал в памяти.
 
 @ProviderFor(visitsRepository)
 final visitsRepositoryProvider = VisitsRepositoryProvider._();
+
+/// Пересоздаётся при смене пользователя, вместе с ним — журнал в памяти.
 
 final class VisitsRepositoryProvider
     extends
@@ -20,6 +23,7 @@ final class VisitsRepositoryProvider
           VisitsRepository
         >
     with $Provider<VisitsRepository> {
+  /// Пересоздаётся при смене пользователя, вместе с ним — журнал в памяти.
   VisitsRepositoryProvider._()
     : super(
         from: null,
@@ -53,7 +57,7 @@ final class VisitsRepositoryProvider
   }
 }
 
-String _$visitsRepositoryHash() => r'0ead16679e367c61d40034d18531a21ee65c5f7f';
+String _$visitsRepositoryHash() => r'92d981b0a01efd92ee74730e294a04e737e6d609';
 
 /// Журнал визитов, отсортированный от новых к старым.
 

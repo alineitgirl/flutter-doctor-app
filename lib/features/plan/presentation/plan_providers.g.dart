@@ -48,7 +48,7 @@ final class PlanRepositoryProvider
   }
 }
 
-String _$planRepositoryHash() => r'952376b32602b2f418bb236a5714e1fc90edc798';
+String _$planRepositoryHash() => r'd543b09b8e2c2fa8c10449596dd36bec806e68a7';
 
 /// Справочник правил плана (специальности в форме визита).
 

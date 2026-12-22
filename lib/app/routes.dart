@@ -2,6 +2,7 @@
 abstract final class AppRoutes {
   static const onboarding = '/onboarding'; // 01
   static const login = '/login'; // 02
+  static const signUp = '/login?mode=signup'; // 02, регистрация
   static const home = '/home'; // 03
   static const plan = '/plan'; // 04
   static const visits = '/plan/visits'; // 05

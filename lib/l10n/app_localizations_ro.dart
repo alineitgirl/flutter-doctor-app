@@ -568,4 +568,121 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get validationNumber => 'Introduceți un număr mai mare decât zero';
+
+  @override
+  String get onboardingTitle => 'Sănătatea sub control';
+
+  @override
+  String get onboardingBody =>
+      'Mementouri pentru controale, analize cu grafice și medicamente: totul într-o singură aplicație, iar datele sunt protejate.';
+
+  @override
+  String get onboardingStart => 'Începe';
+
+  @override
+  String get onboardingHaveAccount => 'Am deja un cont';
+
+  @override
+  String get onboardingCardBlood => 'Analiza sângelui';
+
+  @override
+  String get onboardingCardBloodStatus => 'În regulă';
+
+  @override
+  String get onboardingCardD3 => 'Vitamina D3';
+
+  @override
+  String get onboardingCardD3Time => 'Astăzi, 09:00';
+
+  @override
+  String get onboardingCardDentist => 'Stomatolog';
+
+  @override
+  String get onboardingCardDentistStatus => 'Peste 2 săptămâni';
+
+  @override
+  String get loginTitle => 'Bine ați revenit';
+
+  @override
+  String get loginSubtitle => 'Conectați-vă pentru a vedea planul de controale';
+
+  @override
+  String get signUpTitle => 'Creați un cont';
+
+  @override
+  String get signUpSubtitle =>
+      'Contul este necesar pentru a păstra datele în siguranță';
+
+  @override
+  String get authName => 'Nume';
+
+  @override
+  String get authEmail => 'E-mail';
+
+  @override
+  String get authPassword => 'Parolă';
+
+  @override
+  String get authShowPassword => 'Arată parola';
+
+  @override
+  String get authHidePassword => 'Ascunde parola';
+
+  @override
+  String get authSignIn => 'Conectare';
+
+  @override
+  String get authSignUp => 'Creează cont';
+
+  @override
+  String get authNoAccount => 'Nu aveți cont?';
+
+  @override
+  String get authCreate => 'Creați';
+
+  @override
+  String get authHaveAccount => 'Aveți deja cont?';
+
+  @override
+  String get authToSignIn => 'Conectare';
+
+  @override
+  String get authForgot => 'Ați uitat parola?';
+
+  @override
+  String get authResetTitle => 'Resetarea parolei';
+
+  @override
+  String get authResetBody =>
+      'Vom trimite un link de resetare la acest e-mail.';
+
+  @override
+  String get authResetSend => 'Trimite';
+
+  @override
+  String get authResetSent => 'E-mailul a fost trimis, verificați poșta';
+
+  @override
+  String get authErrorInvalidCredentials => 'E-mail sau parolă greșită';
+
+  @override
+  String get authErrorEmailTaken => 'Există deja un cont cu acest e-mail';
+
+  @override
+  String get authErrorUnknown => 'Nu a reușit, încercați din nou';
+
+  @override
+  String get errorNetwork =>
+      'Nu există conexiune cu serverul. Verificați internetul și încercați din nou';
+
+  @override
+  String get validationEmail => 'Introduceți un e-mail valid';
+
+  @override
+  String validationPasswordShort(int min) {
+    return 'Cel puțin $min caractere';
+  }
+
+  @override
+  String get authSignOut => 'Ieșire';
 }

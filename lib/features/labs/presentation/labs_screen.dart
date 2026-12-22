@@ -72,8 +72,9 @@ class LabsScreen extends ConsumerWidget {
                       child: Center(child: CircularProgressIndicator()),
                     ),
                   ],
-                  error: (_, _) => [
+                  error: (e, _) => [
                     ErrorView(
+                      error: e,
                       onRetry: () => ref.invalidate(labsControllerProvider),
                     ),
                   ],

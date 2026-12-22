@@ -882,6 +882,228 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Введите число больше нуля'**
   String get validationNumber;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Здоровье под контролем'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напоминания об осмотрах, анализы с графиками и лекарства: всё в одном приложении, а данные защищены.'**
+  String get onboardingBody;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In ru, this message translates to:
+  /// **'Начать'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingHaveAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'У меня уже есть аккаунт'**
+  String get onboardingHaveAccount;
+
+  /// No description provided for @onboardingCardBlood.
+  ///
+  /// In ru, this message translates to:
+  /// **'Анализ крови'**
+  String get onboardingCardBlood;
+
+  /// No description provided for @onboardingCardBloodStatus.
+  ///
+  /// In ru, this message translates to:
+  /// **'В порядке'**
+  String get onboardingCardBloodStatus;
+
+  /// No description provided for @onboardingCardD3.
+  ///
+  /// In ru, this message translates to:
+  /// **'Витамин D3'**
+  String get onboardingCardD3;
+
+  /// No description provided for @onboardingCardD3Time.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сегодня, 09:00'**
+  String get onboardingCardD3Time;
+
+  /// No description provided for @onboardingCardDentist.
+  ///
+  /// In ru, this message translates to:
+  /// **'Стоматолог'**
+  String get onboardingCardDentist;
+
+  /// No description provided for @onboardingCardDentistStatus.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через 2 недели'**
+  String get onboardingCardDentistStatus;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'С возвращением'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войдите, чтобы увидеть свой план осмотров'**
+  String get loginSubtitle;
+
+  /// No description provided for @signUpTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создать аккаунт'**
+  String get signUpTitle;
+
+  /// No description provided for @signUpSubtitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Аккаунт нужен, чтобы данные хранились защищённо'**
+  String get signUpSubtitle;
+
+  /// No description provided for @authName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Имя'**
+  String get authName;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In ru, this message translates to:
+  /// **'Эл. почта'**
+  String get authEmail;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пароль'**
+  String get authPassword;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать пароль'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In ru, this message translates to:
+  /// **'Скрыть пароль'**
+  String get authHidePassword;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти'**
+  String get authSignIn;
+
+  /// No description provided for @authSignUp.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создать аккаунт'**
+  String get authSignUp;
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет аккаунта?'**
+  String get authNoAccount;
+
+  /// No description provided for @authCreate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Создать'**
+  String get authCreate;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уже есть аккаунт?'**
+  String get authHaveAccount;
+
+  /// No description provided for @authToSignIn.
+  ///
+  /// In ru, this message translates to:
+  /// **'Войти'**
+  String get authToSignIn;
+
+  /// No description provided for @authForgot.
+  ///
+  /// In ru, this message translates to:
+  /// **'Забыли пароль?'**
+  String get authForgot;
+
+  /// No description provided for @authResetTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сброс пароля'**
+  String get authResetTitle;
+
+  /// No description provided for @authResetBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправим ссылку для сброса на эту почту.'**
+  String get authResetBody;
+
+  /// No description provided for @authResetSend.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отправить'**
+  String get authResetSend;
+
+  /// No description provided for @authResetSent.
+  ///
+  /// In ru, this message translates to:
+  /// **'Письмо отправлено, проверьте почту'**
+  String get authResetSent;
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In ru, this message translates to:
+  /// **'Неверная почта или пароль'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorEmailTaken.
+  ///
+  /// In ru, this message translates to:
+  /// **'Аккаунт с этой почтой уже есть'**
+  String get authErrorEmailTaken;
+
+  /// No description provided for @authErrorUnknown.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не получилось, попробуйте ещё раз'**
+  String get authErrorUnknown;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет связи с сервером. Проверьте интернет и попробуйте снова'**
+  String get errorNetwork;
+
+  /// No description provided for @validationEmail.
+  ///
+  /// In ru, this message translates to:
+  /// **'Введите корректную почту'**
+  String get validationEmail;
+
+  /// No description provided for @validationPasswordShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не меньше {min} символов'**
+  String validationPasswordShort(int min);
+
+  /// No description provided for @authSignOut.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выйти'**
+  String get authSignOut;
 }
 
 class _AppLocalizationsDelegate

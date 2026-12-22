@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../core/widgets/app_shell.dart';
+import '../features/auth/presentation/auth_providers.dart';
 import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/onboarding_screen.dart';
 import '../features/home/presentation/home_screen.dart';
@@ -25,11 +26,21 @@ final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
 @Riverpod(keepAlive: true)
 GoRouter router(Ref ref) {
+  // Роутер живёт всё время; о входе и выходе узнаёт через listenable,
+  // а не через watch, чтобы не пересоздаваться и не терять стек.
+  final signedInUser = ValueNotifier<String?>(ref.read(currentUserIdProvider));
+  ref
+    ..listen(currentUserIdProvider, (_, id) => signedInUser.value = id)
+    ..onDispose(signedInUser.dispose);
+
   final router = GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: AppRoutes.home,
-    // TODO(auth): redirect на AppRoutes.login для неавторизованных,
-    // когда появится фича auth (refreshListenable на состояние сессии Supabase).
+    refreshListenable: signedInUser,
+    redirect: (context, state) => authRedirect(
+      signedIn: signedInUser.value != null,
+      location: state.matchedLocation,
+    ),
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,
@@ -37,7 +48,8 @@ GoRouter router(Ref ref) {
       ),
       GoRoute(
         path: AppRoutes.login,
-        builder: (context, state) => const LoginScreen(),
+        builder: (context, state) =>
+            LoginScreen(signUp: state.uri.queryParameters['mode'] == 'signup'),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
@@ -142,4 +154,13 @@ GoRouter router(Ref ref) {
   );
   ref.onDispose(router.dispose);
   return router;
+}
+
+/// Без сессии доступны только приветствие и вход; с сессией туда не пускаем.
+String? authRedirect({required bool signedIn, required String location}) {
+  final onAuthScreen =
+      location == AppRoutes.onboarding || location == AppRoutes.login;
+  if (!signedIn && !onAuthScreen) return AppRoutes.onboarding;
+  if (signedIn && onAuthScreen) return AppRoutes.home;
+  return null;
 }
