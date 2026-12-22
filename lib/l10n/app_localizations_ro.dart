@@ -745,4 +745,59 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get attachNotFound => 'Fișierul nu a fost găsit în stocare';
+
+  @override
+  String get profilePersonalData => 'Date personale';
+
+  @override
+  String get profileLanguage => 'Limba';
+
+  @override
+  String get languageRu => 'Русский';
+
+  @override
+  String get languageRo => 'Română';
+
+  @override
+  String get profileBiometric => 'Autentificare cu amprenta';
+
+  @override
+  String get profileBiometricUnavailable =>
+      'Indisponibil: pe dispozitiv nu este configurată amprenta sau fața';
+
+  @override
+  String get profileNotifications => 'Notificări';
+
+  @override
+  String get profileNotificationsHint =>
+      'Mementouri despre medicamente și controale';
+
+  @override
+  String get profileSignOutConfirm => 'Ieșiți din cont?';
+
+  @override
+  String get personalDataSave => 'Salvează';
+
+  @override
+  String get biometricReason =>
+      'Confirmați că sunteți dvs. pentru a deschide aplicația';
+
+  @override
+  String get biometricEnableReason =>
+      'Confirmați pentru a activa autentificarea cu amprenta';
+
+  @override
+  String get biometricFailed => 'Confirmarea a eșuat. Încercați din nou';
+
+  @override
+  String get lockTitle => 'Datele sunt protejate';
+
+  @override
+  String get lockBody => 'Atingeți senzorul cu degetul pentru a continua';
+
+  @override
+  String get lockUnlock => 'Deblochează';
+
+  @override
+  String get lockSignOut => 'Ieșiți și conectați-vă cu parola';
 }

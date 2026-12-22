@@ -1,32 +1,17 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:health_app/app/app.dart';
-import 'package:health_app/core/providers/clock_provider.dart';
+import 'package:health_app/app/routes.dart';
 import 'package:health_app/features/plan/presentation/widgets/plan_item_tile.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../helpers/pump_app.dart';
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   /// Приложение целиком (стартует на Главной), четверг 17.12.2026, 12:00.
-  Future<void> pumpHome(WidgetTester tester) async {
-    // Экран телефона как на макете: 390×844.
-    tester.view
-      ..physicalSize = const Size(1170, 2532)
-      ..devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
-
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          clockProvider.overrideWithValue(() => DateTime(2026, 12, 17, 12)),
-        ],
-        child: const HealthApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
-  }
+  Future<void> pumpHome(WidgetTester tester) =>
+      pumpAppAt(tester, AppRoutes.home);
 
   testWidgets('shows greeting and care index', (tester) async {
     await pumpHome(tester);

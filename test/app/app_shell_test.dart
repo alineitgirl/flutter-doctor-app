@@ -1,17 +1,11 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:health_app/app/app.dart';
+import 'package:health_app/app/routes.dart';
+
+import '../helpers/pump_app.dart';
 
 void main() {
-  setUpAll(() {
-    // В тестах нет сети: не скачиваем Manrope, используем шрифт по умолчанию.
-    GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
   testWidgets('starts on Home and switches to Plan tab', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: HealthApp()));
-    await tester.pumpAndSettle();
+    await pumpAppAt(tester, AppRoutes.home);
 
     expect(find.text('Главная'), findsWidgets);
     expect(find.text('Ваше здоровье'), findsOneWidget);

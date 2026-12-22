@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +8,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../core/errors/failure_message.dart';
 import '../../../core/widgets/gradient_button.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../profile/domain/profile.dart';
 import '../domain/auth_validators.dart';
 import 'auth_providers.dart';
 import 'widgets/auth_layout.dart';
@@ -123,6 +125,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               textInputAction: TextInputAction.next,
                               textCapitalization: TextCapitalization.words,
                               autofillHints: const [AutofillHints.name],
+                              // Ограничение совпадает с БД (profiles.full_name).
+                              inputFormatters: [
+                                LengthLimitingTextInputFormatter(
+                                  maxFullNameLength,
+                                ),
+                              ],
                               decoration: _fieldDecoration(
                                 Icons.person_outline_rounded,
                               ),

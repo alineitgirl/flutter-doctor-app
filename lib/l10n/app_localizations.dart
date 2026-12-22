@@ -1194,6 +1194,108 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Файл не найден в хранилище'**
   String get attachNotFound;
+
+  /// No description provided for @profilePersonalData.
+  ///
+  /// In ru, this message translates to:
+  /// **'Личные данные'**
+  String get profilePersonalData;
+
+  /// No description provided for @profileLanguage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Язык'**
+  String get profileLanguage;
+
+  /// No description provided for @languageRu.
+  ///
+  /// In ru, this message translates to:
+  /// **'Русский'**
+  String get languageRu;
+
+  /// No description provided for @languageRo.
+  ///
+  /// In ru, this message translates to:
+  /// **'Română'**
+  String get languageRo;
+
+  /// No description provided for @profileBiometric.
+  ///
+  /// In ru, this message translates to:
+  /// **'Вход по отпечатку'**
+  String get profileBiometric;
+
+  /// No description provided for @profileBiometricUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Недоступно: на устройстве не настроен отпечаток или лицо'**
+  String get profileBiometricUnavailable;
+
+  /// No description provided for @profileNotifications.
+  ///
+  /// In ru, this message translates to:
+  /// **'Уведомления'**
+  String get profileNotifications;
+
+  /// No description provided for @profileNotificationsHint.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напоминания о лекарствах и осмотрах'**
+  String get profileNotificationsHint;
+
+  /// No description provided for @profileSignOutConfirm.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выйти из аккаунта?'**
+  String get profileSignOutConfirm;
+
+  /// No description provided for @personalDataSave.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сохранить'**
+  String get personalDataSave;
+
+  /// No description provided for @biometricReason.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите, что это вы, чтобы открыть приложение'**
+  String get biometricReason;
+
+  /// No description provided for @biometricEnableReason.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подтвердите, чтобы включить вход по отпечатку'**
+  String get biometricEnableReason;
+
+  /// No description provided for @biometricFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось подтвердить. Попробуйте ещё раз'**
+  String get biometricFailed;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Данные защищены'**
+  String get lockTitle;
+
+  /// No description provided for @lockBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приложите палец к сканеру, чтобы продолжить'**
+  String get lockBody;
+
+  /// No description provided for @lockUnlock.
+  ///
+  /// In ru, this message translates to:
+  /// **'Разблокировать'**
+  String get lockUnlock;
+
+  /// No description provided for @lockSignOut.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выйти и войти по паролю'**
+  String get lockSignOut;
 }
 
 class _AppLocalizationsDelegate

@@ -5,7 +5,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:health_app/app/app.dart';
 import 'package:health_app/app/router.dart';
 import 'package:health_app/core/providers/clock_provider.dart';
+import 'package:health_app/core/providers/shared_preferences_provider.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Четверг, 17 декабря 2026, полдень.
 final testNow = DateTime(2026, 12, 17, 12);
@@ -18,6 +20,7 @@ Future<ProviderContainer> pumpAppAt(
   WidgetTester tester,
   String location, {
   List<Override> overrides = const [],
+  Map<String, Object> preferences = const {},
 }) async {
   GoogleFonts.config.allowRuntimeFetching = false;
   tester.view
@@ -25,8 +28,15 @@ Future<ProviderContainer> pumpAppAt(
     ..devicePixelRatio = 3;
   addTearDown(tester.view.reset);
 
+  SharedPreferences.setMockInitialValues(preferences);
+  final prefs = await SharedPreferences.getInstance();
+
   final container = ProviderContainer(
-    overrides: [clockProvider.overrideWithValue(() => testNow), ...overrides],
+    overrides: [
+      clockProvider.overrideWithValue(() => testNow),
+      sharedPreferencesProvider.overrideWithValue(prefs),
+      ...overrides,
+    ],
   );
   addTearDown(container.dispose);
 

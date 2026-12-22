@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../profile/presentation/profile_providers.dart';
+import '../../profile/presentation/widgets/profile_avatar.dart';
 import '../../../app/routes.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_tokens.dart';
@@ -124,22 +126,8 @@ class _HomeHeader extends ConsumerWidget {
         child: Row(
           spacing: 12,
           children: [
-            // TODO(profile): инициал и имя пользователя после фичи профиля.
-            Container(
-              padding: const EdgeInsets.all(2),
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [AppColors.goldLight, AppColors.gold],
-                ),
-              ),
-              child: const CircleAvatar(
-                radius: 22,
-                backgroundColor: AppColors.navy,
-                child: Icon(Icons.person_outline_rounded, color: Colors.white),
-              ),
+            ProfileAvatar(
+              initial: ref.watch(profileControllerProvider).value?.initial,
             ),
             Expanded(
               child: Column(

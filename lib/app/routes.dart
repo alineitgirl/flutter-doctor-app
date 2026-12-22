@@ -15,5 +15,6 @@ abstract final class AppRoutes {
   static const meds = '/meds'; // 11
   static const newMedication = '/meds/new';
   static const profile = '/profile'; // 13
+  static const personalData = '/profile/personal'; // 13, личные данные
   static const summary = '/profile/summary'; // 12
 }

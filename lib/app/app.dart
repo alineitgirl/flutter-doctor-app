@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/profile/presentation/app_lock.dart';
+import '../features/profile/presentation/profile_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
@@ -15,7 +17,9 @@ class HealthApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       routerConfig: ref.watch(routerProvider),
-      locale: const Locale('ru'),
+      locale: Locale(ref.watch(appSettingsControllerProvider).language.name),
+      // Поверх всех экранов: блокировка до подтверждения отпечатком.
+      builder: (context, child) => AppLock(child: child!),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,

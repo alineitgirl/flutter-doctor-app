@@ -443,5 +443,22 @@
   "attachPickError": "Не удалось выбрать файл. Проверьте доступ к камере и фото",
   "attachNotSaved": "Визит сохранён, но часть файлов не загрузилась. Откройте визит и прикрепите их снова",
   "attachOpenError": "Не удалось открыть файл",
-  "attachNotFound": "Файл не найден в хранилище"
+  "attachNotFound": "Файл не найден в хранилище",
+  "profilePersonalData": "Личные данные",
+  "profileLanguage": "Язык",
+  "languageRu": "Русский",
+  "languageRo": "Română",
+  "profileBiometric": "Вход по отпечатку",
+  "profileBiometricUnavailable": "Недоступно: на устройстве не настроен отпечаток или лицо",
+  "profileNotifications": "Уведомления",
+  "profileNotificationsHint": "Напоминания о лекарствах и осмотрах",
+  "profileSignOutConfirm": "Выйти из аккаунта?",
+  "personalDataSave": "Сохранить",
+  "biometricReason": "Подтвердите, что это вы, чтобы открыть приложение",
+  "biometricEnableReason": "Подтвердите, чтобы включить вход по отпечатку",
+  "biometricFailed": "Не удалось подтвердить. Попробуйте ещё раз",
+  "lockTitle": "Данные защищены",
+  "lockBody": "Приложите палец к сканеру, чтобы продолжить",
+  "lockUnlock": "Разблокировать",
+  "lockSignOut": "Выйти и войти по паролю"
 }

@@ -741,4 +741,58 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get attachNotFound => 'Файл не найден в хранилище';
+
+  @override
+  String get profilePersonalData => 'Личные данные';
+
+  @override
+  String get profileLanguage => 'Язык';
+
+  @override
+  String get languageRu => 'Русский';
+
+  @override
+  String get languageRo => 'Română';
+
+  @override
+  String get profileBiometric => 'Вход по отпечатку';
+
+  @override
+  String get profileBiometricUnavailable =>
+      'Недоступно: на устройстве не настроен отпечаток или лицо';
+
+  @override
+  String get profileNotifications => 'Уведомления';
+
+  @override
+  String get profileNotificationsHint => 'Напоминания о лекарствах и осмотрах';
+
+  @override
+  String get profileSignOutConfirm => 'Выйти из аккаунта?';
+
+  @override
+  String get personalDataSave => 'Сохранить';
+
+  @override
+  String get biometricReason =>
+      'Подтвердите, что это вы, чтобы открыть приложение';
+
+  @override
+  String get biometricEnableReason =>
+      'Подтвердите, чтобы включить вход по отпечатку';
+
+  @override
+  String get biometricFailed => 'Не удалось подтвердить. Попробуйте ещё раз';
+
+  @override
+  String get lockTitle => 'Данные защищены';
+
+  @override
+  String get lockBody => 'Приложите палец к сканеру, чтобы продолжить';
+
+  @override
+  String get lockUnlock => 'Разблокировать';
+
+  @override
+  String get lockSignOut => 'Выйти и войти по паролю';
 }

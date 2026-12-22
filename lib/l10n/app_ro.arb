@@ -181,5 +181,22 @@
   "attachPickError": "Fișierul nu a putut fi ales. Verificați accesul la cameră și fotografii",
   "attachNotSaved": "Vizita a fost salvată, dar unele fișiere nu s-au încărcat. Deschideți vizita și atașați-le din nou",
   "attachOpenError": "Fișierul nu a putut fi deschis",
-  "attachNotFound": "Fișierul nu a fost găsit în stocare"
+  "attachNotFound": "Fișierul nu a fost găsit în stocare",
+  "profilePersonalData": "Date personale",
+  "profileLanguage": "Limba",
+  "languageRu": "Русский",
+  "languageRo": "Română",
+  "profileBiometric": "Autentificare cu amprenta",
+  "profileBiometricUnavailable": "Indisponibil: pe dispozitiv nu este configurată amprenta sau fața",
+  "profileNotifications": "Notificări",
+  "profileNotificationsHint": "Mementouri despre medicamente și controale",
+  "profileSignOutConfirm": "Ieșiți din cont?",
+  "personalDataSave": "Salvează",
+  "biometricReason": "Confirmați că sunteți dvs. pentru a deschide aplicația",
+  "biometricEnableReason": "Confirmați pentru a activa autentificarea cu amprenta",
+  "biometricFailed": "Confirmarea a eșuat. Încercați din nou",
+  "lockTitle": "Datele sunt protejate",
+  "lockBody": "Atingeți senzorul cu degetul pentru a continua",
+  "lockUnlock": "Deblochează",
+  "lockSignOut": "Ieșiți și conectați-vă cu parola"
 }

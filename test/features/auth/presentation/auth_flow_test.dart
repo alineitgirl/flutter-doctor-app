@@ -83,6 +83,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Выйти'));
     await tester.pumpAndSettle();
+    expect(find.text('Выйти из аккаунта?'), findsOneWidget);
+    await tester.tap(find.text('Выйти').last);
+    await tester.pumpAndSettle();
     expect(find.text('Здоровье под контролем'), findsOneWidget);
   });
 

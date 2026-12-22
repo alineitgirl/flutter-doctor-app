@@ -12,6 +12,7 @@ import '../features/labs/presentation/labs_screen.dart';
 import '../features/meds/presentation/add_medication_screen.dart';
 import '../features/meds/presentation/meds_screen.dart';
 import '../features/plan/presentation/plan_screen.dart';
+import '../features/profile/presentation/personal_data_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/scan/presentation/review_screen.dart';
 import '../features/scan/presentation/scan_screen.dart';
@@ -140,6 +141,11 @@ GoRouter router(Ref ref) {
                 path: AppRoutes.profile,
                 builder: (context, state) => const ProfileScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'personal',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (context, state) => const PersonalDataScreen(),
+                  ),
                   GoRoute(
                     path: 'summary',
                     builder: (context, state) => const SummaryScreen(),
