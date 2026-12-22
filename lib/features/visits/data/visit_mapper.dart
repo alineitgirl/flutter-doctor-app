@@ -5,7 +5,7 @@ import '../domain/visit_attachment.dart';
 const attachmentColumns = 'id, file_name, storage_path';
 
 const visitColumns =
-    'id, date, rule_id, specialty, doctor, clinic, conclusion, '
+    'id, date, rule_id, specialty, doctor, clinic, conclusion, remind_next, '
     'visit_attachments($attachmentColumns)';
 
 VisitAttachment attachmentFromRow(Map<String, dynamic> row) => VisitAttachment(
@@ -22,6 +22,7 @@ Visit visitFromRow(Map<String, dynamic> row) => Visit(
   doctor: row['doctor'] as String?,
   clinic: row['clinic'] as String?,
   conclusion: row['conclusion'] as String?,
+  remindNext: row['remind_next'] as bool? ?? true,
   attachments: [
     for (final a in (row['visit_attachments'] as List?) ?? const [])
       attachmentFromRow(a as Map<String, dynamic>),
@@ -49,6 +50,7 @@ Map<String, dynamic> visitToRow({
   required String? doctor,
   required String? clinic,
   required String? conclusion,
+  required bool remindNext,
 }) => {
   'date': formatPgDate(date),
   'rule_id': ruleId,
@@ -56,6 +58,7 @@ Map<String, dynamic> visitToRow({
   'doctor': doctor,
   'clinic': clinic,
   'conclusion': conclusion,
+  'remind_next': remindNext,
 };
 
 Map<String, dynamic> visitDraftToRow(VisitDraft d) => visitToRow(
@@ -65,6 +68,7 @@ Map<String, dynamic> visitDraftToRow(VisitDraft d) => visitToRow(
   doctor: d.doctor,
   clinic: d.clinic,
   conclusion: d.conclusion,
+  remindNext: d.remindNext,
 );
 
 Map<String, dynamic> visitUpdateToRow(Visit v) => visitToRow(
@@ -74,4 +78,5 @@ Map<String, dynamic> visitUpdateToRow(Visit v) => visitToRow(
   doctor: v.doctor,
   clinic: v.clinic,
   conclusion: v.conclusion,
+  remindNext: v.remindNext,
 );

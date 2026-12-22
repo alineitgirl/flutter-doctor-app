@@ -460,5 +460,54 @@
   "lockTitle": "Данные защищены",
   "lockBody": "Приложите палец к сканеру, чтобы продолжить",
   "lockUnlock": "Разблокировать",
-  "lockSignOut": "Выйти и войти по паролю"
+  "lockSignOut": "Выйти и войти по паролю",
+  "reminderChannelName": "Напоминания",
+  "reminderChannelDescription": "Приёмы лекарств и сроки осмотров",
+  "reminderDoseTitle": "{name} · {dosage}",
+  "@reminderDoseTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dosage": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderDoseBody": "Время приёма {time}",
+  "@reminderDoseBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderCheckupSoon": "Через месяц подходит срок: {title}",
+  "@reminderCheckupSoon": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderCheckupDue": "Подошёл срок осмотра: {title}",
+  "@reminderCheckupDue": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderCheckupOverdue": "Срок осмотра прошёл: {title}",
+  "@reminderCheckupOverdue": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderCheckupBody": "Откройте план осмотров, чтобы посмотреть подробности",
+  "visitRemindNext": "Напомнить о повторном визите",
+  "notificationsPermissionDenied": "Разрешите уведомления для приложения в настройках телефона",
+  "profileNotificationsBlocked": "Запрещены в настройках телефона"
 }

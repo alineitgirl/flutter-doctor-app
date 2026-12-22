@@ -198,5 +198,16 @@
   "lockTitle": "Datele sunt protejate",
   "lockBody": "Atingeți senzorul cu degetul pentru a continua",
   "lockUnlock": "Deblochează",
-  "lockSignOut": "Ieșiți și conectați-vă cu parola"
+  "lockSignOut": "Ieșiți și conectați-vă cu parola",
+  "reminderChannelName": "Mementouri",
+  "reminderChannelDescription": "Administrarea medicamentelor și termenele controalelor",
+  "reminderDoseTitle": "{name} · {dosage}",
+  "reminderDoseBody": "Ora administrării {time}",
+  "reminderCheckupSoon": "Peste o lună vine termenul: {title}",
+  "reminderCheckupDue": "A venit termenul controlului: {title}",
+  "reminderCheckupOverdue": "Termenul controlului a trecut: {title}",
+  "reminderCheckupBody": "Deschideți planul de controale pentru detalii",
+  "visitRemindNext": "Amintește despre vizita repetată",
+  "notificationsPermissionDenied": "Permiteți notificările pentru aplicație în setările telefonului",
+  "profileNotificationsBlocked": "Interzise în setările telefonului"
 }

@@ -25,6 +25,9 @@ abstract class Visit with _$Visit {
     String? conclusion,
 
     @Default(<VisitAttachment>[]) List<VisitAttachment> attachments,
+
+    /// Напоминать о следующем осмотре по правилу плана (макет 10).
+    @Default(true) bool remindNext,
   }) = _Visit;
 
   /// «Терапевт, Н. Попеску» или просто специальность.
@@ -41,5 +44,6 @@ abstract class VisitDraft with _$VisitDraft {
     String? doctor,
     String? clinic,
     String? conclusion,
+    @Default(true) bool remindNext,
   }) = _VisitDraft;
 }

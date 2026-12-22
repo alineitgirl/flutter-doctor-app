@@ -126,6 +126,7 @@ class DemoVisitsRepository implements VisitsRepository {
       doctor: draft.doctor,
       clinic: draft.clinic,
       conclusion: draft.conclusion,
+      remindNext: draft.remindNext,
     );
     _visits.add(visit);
     return visit;

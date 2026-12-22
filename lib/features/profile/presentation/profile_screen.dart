@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/auth_providers.dart';
 import '../domain/app_settings.dart';
 import '../domain/profile.dart';
+import '../../reminders/presentation/reminders_providers.dart';
 import 'profile_providers.dart';
 import 'widgets/profile_avatar.dart';
 
@@ -158,11 +159,38 @@ class _SecurityCard extends ConsumerWidget {
     await settings.setBiometric(enabled: enable);
   }
 
+  Future<void> _toggleNotifications(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool enable,
+  }) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final settings = ref.read(appSettingsControllerProvider.notifier);
+
+    if (enable) {
+      // Android 13+: без системного разрешения уведомления не покажутся.
+      final granted = await ref
+          .read(notificationSchedulerProvider)
+          .requestPermission();
+      ref.invalidate(notificationsPermittedProvider);
+      if (!granted) {
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.notificationsPermissionDenied)),
+        );
+        return;
+      }
+    }
+    await settings.setNotifications(enabled: enable);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final settings = ref.watch(appSettingsControllerProvider);
     final available = ref.watch(biometricAvailableProvider).value ?? false;
+    final permitted = ref.watch(notificationsPermittedProvider).value ?? true;
+    final notificationsOn = settings.notificationsEnabled && permitted;
 
     return _SettingsCard(
       children: [
@@ -181,12 +209,13 @@ class _SecurityCard extends ConsumerWidget {
         _SettingsRow(
           icon: Icons.notifications_none_rounded,
           title: l10n.profileNotifications,
-          subtitle: l10n.profileNotificationsHint,
+          subtitle: settings.notificationsEnabled && !permitted
+              ? l10n.profileNotificationsBlocked
+              : l10n.profileNotificationsHint,
           trailing: Switch(
-            value: settings.notificationsEnabled,
-            onChanged: (v) => ref
-                .read(appSettingsControllerProvider.notifier)
-                .setNotifications(enabled: v),
+            key: const Key('profile-notifications'),
+            value: notificationsOn,
+            onChanged: (v) => _toggleNotifications(context, ref, enable: v),
           ),
           isToggle: true,
         ),

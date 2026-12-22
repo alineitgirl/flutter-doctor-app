@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(28);
+select plan(29);
 
 -- Два пользователя; профили создаёт триггер.
 insert into auth.users (id, aud, role, email, raw_user_meta_data)
@@ -41,6 +41,10 @@ insert into public.intake_marks (medication_id, date, time)
 values ('aaaaaaaa-0000-4000-8000-000000000003', current_date, '09:00');
 
 select is((select count(*)::int from public.visits), 1, 'A sees own visit');
+select is(
+  (select remind_next from public.visits limit 1), true,
+  'visit reminder is on by default'
+);
 select lives_ok(
   $$update public.profiles set full_name = 'Анна Руссу'
     where id = '11111111-1111-4111-8111-111111111111'$$,

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/profile/presentation/app_lock.dart';
 import '../features/profile/presentation/profile_providers.dart';
+import '../features/reminders/presentation/reminders_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
 import 'theme/app_theme.dart';
@@ -12,6 +13,8 @@ class HealthApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Держит локальные уведомления в соответствии с данными.
+    ref.listen(remindersSyncProvider, (_, _) {});
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,

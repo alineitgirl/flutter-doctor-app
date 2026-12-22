@@ -6,8 +6,11 @@ import 'package:health_app/app/app.dart';
 import 'package:health_app/app/router.dart';
 import 'package:health_app/core/providers/clock_provider.dart';
 import 'package:health_app/core/providers/shared_preferences_provider.dart';
+import 'package:health_app/features/reminders/presentation/reminders_providers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fake_notification_scheduler.dart';
 
 /// Четверг, 17 декабря 2026, полдень.
 final testNow = DateTime(2026, 12, 17, 12);
@@ -21,6 +24,7 @@ Future<ProviderContainer> pumpAppAt(
   String location, {
   List<Override> overrides = const [],
   Map<String, Object> preferences = const {},
+  FakeNotificationScheduler? scheduler,
 }) async {
   GoogleFonts.config.allowRuntimeFetching = false;
   tester.view
@@ -35,6 +39,9 @@ Future<ProviderContainer> pumpAppAt(
     overrides: [
       clockProvider.overrideWithValue(() => testNow),
       sharedPreferencesProvider.overrideWithValue(prefs),
+      notificationSchedulerProvider.overrideWithValue(
+        scheduler ?? FakeNotificationScheduler(),
+      ),
       ...overrides,
     ],
   );

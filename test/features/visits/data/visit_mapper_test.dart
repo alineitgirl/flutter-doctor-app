@@ -64,6 +64,26 @@ void main() {
     expect(visit.attachments, isEmpty);
   });
 
+  test('remind_next is read and written back', () {
+    Map<String, Object?> row({Object? remind}) => {
+      'id': 'v3',
+      'date': '2026-01-05',
+      'rule_id': 'dentist',
+      'specialty': 'Стоматолог',
+      'doctor': null,
+      'clinic': null,
+      'conclusion': null,
+      'remind_next': ?remind,
+      'visit_attachments': <Object>[],
+    };
+
+    final muted = visitFromRow(row(remind: false));
+    expect(muted.remindNext, isFalse);
+    expect(visitUpdateToRow(muted)['remind_next'], isFalse);
+    // Строка без столбца (старая схема) — напоминания включены.
+    expect(visitFromRow(row()).remindNext, isTrue);
+  });
+
   test('storage path starts with the owner and the visit', () {
     expect(
       attachmentStoragePath(
@@ -93,6 +113,7 @@ void main() {
       'doctor': null,
       'clinic': null,
       'conclusion': 'Норма',
+      'remind_next': true,
     });
   });
 }

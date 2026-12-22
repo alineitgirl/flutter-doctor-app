@@ -1296,6 +1296,72 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Выйти и войти по паролю'**
   String get lockSignOut;
+
+  /// No description provided for @reminderChannelName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напоминания'**
+  String get reminderChannelName;
+
+  /// No description provided for @reminderChannelDescription.
+  ///
+  /// In ru, this message translates to:
+  /// **'Приёмы лекарств и сроки осмотров'**
+  String get reminderChannelDescription;
+
+  /// No description provided for @reminderDoseTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'{name} · {dosage}'**
+  String reminderDoseTitle(String name, String dosage);
+
+  /// No description provided for @reminderDoseBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время приёма {time}'**
+  String reminderDoseBody(String time);
+
+  /// No description provided for @reminderCheckupSoon.
+  ///
+  /// In ru, this message translates to:
+  /// **'Через месяц подходит срок: {title}'**
+  String reminderCheckupSoon(String title);
+
+  /// No description provided for @reminderCheckupDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Подошёл срок осмотра: {title}'**
+  String reminderCheckupDue(String title);
+
+  /// No description provided for @reminderCheckupOverdue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок осмотра прошёл: {title}'**
+  String reminderCheckupOverdue(String title);
+
+  /// No description provided for @reminderCheckupBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'Откройте план осмотров, чтобы посмотреть подробности'**
+  String get reminderCheckupBody;
+
+  /// No description provided for @visitRemindNext.
+  ///
+  /// In ru, this message translates to:
+  /// **'Напомнить о повторном визите'**
+  String get visitRemindNext;
+
+  /// No description provided for @notificationsPermissionDenied.
+  ///
+  /// In ru, this message translates to:
+  /// **'Разрешите уведомления для приложения в настройках телефона'**
+  String get notificationsPermissionDenied;
+
+  /// No description provided for @profileNotificationsBlocked.
+  ///
+  /// In ru, this message translates to:
+  /// **'Запрещены в настройках телефона'**
+  String get profileNotificationsBlocked;
 }
 
 class _AppLocalizationsDelegate

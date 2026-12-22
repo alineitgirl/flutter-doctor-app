@@ -137,6 +137,7 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
     Visit(:final ruleId?) => ruleId,
     _ => _otherSpecialist,
   };
+  late bool _remindNext = _initial?.remindNext ?? true;
   bool _saving = false;
 
   /// Сохранённые файлы, которые остаются; убранные — удалятся при сохранении.
@@ -268,6 +269,7 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
             doctor: _text(_doctor),
             clinic: _text(_clinic),
             conclusion: _text(_conclusion),
+            remindNext: _remindNext,
           ),
           files: [..._pending],
         );
@@ -280,6 +282,7 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
             doctor: _text(_doctor),
             clinic: _text(_clinic),
             conclusion: _text(_conclusion),
+            remindNext: _remindNext,
           ),
           added: [..._pending],
           removed: [..._removed],
@@ -429,36 +432,68 @@ class _VisitFormState extends ConsumerState<_VisitForm> {
                       horizontal: 16,
                       vertical: 12,
                     ),
-                    child: Row(
-                      spacing: 12,
+                    child: Column(
                       children: [
-                        Icon(
-                          Icons.event_repeat_rounded,
-                          color: tokens.textSecondary,
-                        ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: 2,
-                            children: [
-                              Text(
-                                l10n.visitNextCheckup,
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                        Row(
+                          spacing: 12,
+                          children: [
+                            Icon(
+                              Icons.event_repeat_rounded,
+                              color: tokens.textSecondary,
+                            ),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: 2,
+                                children: [
+                                  Text(
+                                    l10n.visitNextCheckup,
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  Text(
+                                    l10n.visitNextCheckupIn(
+                                      rule.intervalMonths,
+                                      dateText.format(
+                                        addMonths(_date, rule.intervalMonths),
+                                      ),
+                                    ),
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      color: tokens.textSecondary,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              Text(
-                                l10n.visitNextCheckupIn(
-                                  rule.intervalMonths,
-                                  dateText.format(
-                                    addMonths(_date, rule.intervalMonths),
+                            ),
+                          ],
+                        ),
+                        const Divider(height: 20),
+                        MergeSemantics(
+                          child: Row(
+                            spacing: 12,
+                            children: [
+                              Icon(
+                                Icons.notifications_active_outlined,
+                                color: tokens.textSecondary,
+                              ),
+                              Expanded(
+                                child: Text(
+                                  l10n.visitRemindNext,
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: tokens.textSecondary,
-                                ),
+                              ),
+                              Switch(
+                                key: const Key('visit-remind-next'),
+                                value: _remindNext,
+                                onChanged: _saving
+                                    ? null
+                                    : (v) => setState(() => _remindNext = v),
                               ),
                             ],
                           ),

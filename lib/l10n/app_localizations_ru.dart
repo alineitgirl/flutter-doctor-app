@@ -795,4 +795,49 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get lockSignOut => 'Выйти и войти по паролю';
+
+  @override
+  String get reminderChannelName => 'Напоминания';
+
+  @override
+  String get reminderChannelDescription => 'Приёмы лекарств и сроки осмотров';
+
+  @override
+  String reminderDoseTitle(String name, String dosage) {
+    return '$name · $dosage';
+  }
+
+  @override
+  String reminderDoseBody(String time) {
+    return 'Время приёма $time';
+  }
+
+  @override
+  String reminderCheckupSoon(String title) {
+    return 'Через месяц подходит срок: $title';
+  }
+
+  @override
+  String reminderCheckupDue(String title) {
+    return 'Подошёл срок осмотра: $title';
+  }
+
+  @override
+  String reminderCheckupOverdue(String title) {
+    return 'Срок осмотра прошёл: $title';
+  }
+
+  @override
+  String get reminderCheckupBody =>
+      'Откройте план осмотров, чтобы посмотреть подробности';
+
+  @override
+  String get visitRemindNext => 'Напомнить о повторном визите';
+
+  @override
+  String get notificationsPermissionDenied =>
+      'Разрешите уведомления для приложения в настройках телефона';
+
+  @override
+  String get profileNotificationsBlocked => 'Запрещены в настройках телефона';
 }

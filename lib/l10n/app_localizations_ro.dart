@@ -800,4 +800,50 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get lockSignOut => 'Ieșiți și conectați-vă cu parola';
+
+  @override
+  String get reminderChannelName => 'Mementouri';
+
+  @override
+  String get reminderChannelDescription =>
+      'Administrarea medicamentelor și termenele controalelor';
+
+  @override
+  String reminderDoseTitle(String name, String dosage) {
+    return '$name · $dosage';
+  }
+
+  @override
+  String reminderDoseBody(String time) {
+    return 'Ora administrării $time';
+  }
+
+  @override
+  String reminderCheckupSoon(String title) {
+    return 'Peste o lună vine termenul: $title';
+  }
+
+  @override
+  String reminderCheckupDue(String title) {
+    return 'A venit termenul controlului: $title';
+  }
+
+  @override
+  String reminderCheckupOverdue(String title) {
+    return 'Termenul controlului a trecut: $title';
+  }
+
+  @override
+  String get reminderCheckupBody =>
+      'Deschideți planul de controale pentru detalii';
+
+  @override
+  String get visitRemindNext => 'Amintește despre vizita repetată';
+
+  @override
+  String get notificationsPermissionDenied =>
+      'Permiteți notificările pentru aplicație în setările telefonului';
+
+  @override
+  String get profileNotificationsBlocked => 'Interzise în setările telefonului';
 }
