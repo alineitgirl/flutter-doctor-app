@@ -23,8 +23,11 @@ dependencies:
   local_auth: ^3.0.4
   local_auth_android: ^2.4.0
   material_ui: ^1.1.0
+  pdf: ^3.14.0
   printing: ^6.0.0
+  qr_flutter: ^4.1.0
   riverpod_annotation: ^4.0.8
+  share_plus: ^13.3.1
   shared_preferences: ^2.5.6
   supabase_flutter: ^2.18.3
   timezone: ^0.11.2
@@ -42,3 +45,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    # Manrope (OFL) для PDF-сводки: стандартные шрифты PDF без кириллицы.
+    # Имена не в формате Family-Variant.ttf, иначе google_fonts подхватит их
+    # как шрифты интерфейса.
+    - assets/pdf_fonts/manrope_regular.ttf
+    - assets/pdf_fonts/manrope_extrabold.ttf

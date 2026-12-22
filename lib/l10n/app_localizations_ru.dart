@@ -840,4 +840,155 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileNotificationsBlocked => 'Запрещены в настройках телефона';
+
+  @override
+  String get summaryHeading => 'МЕДИЦИНСКАЯ СВОДКА';
+
+  @override
+  String get summaryPdfTitle => 'Медицинская сводка';
+
+  @override
+  String summaryGenerated(String date) {
+    return 'Сформирована $date';
+  }
+
+  @override
+  String get summaryNoName => 'Пациент';
+
+  @override
+  String get summaryIncludeLabs => 'Результаты анализов';
+
+  @override
+  String get summaryIncludeMeds => 'Лекарства';
+
+  @override
+  String get summaryIncludeVisits => 'Журнал визитов';
+
+  @override
+  String get summarySharePdf => 'Поделиться PDF';
+
+  @override
+  String get summaryShowQr => 'Показать QR';
+
+  @override
+  String summaryChecks(int ok, int total) {
+    return 'Осмотры: $ok из $total в порядке';
+  }
+
+  @override
+  String summaryMedsLine(String names) {
+    return 'Лекарства: $names';
+  }
+
+  @override
+  String summaryLabLine(String name, String value, String unit) {
+    return '$name: $value $unit';
+  }
+
+  @override
+  String get summaryTrendUp => '↑ за 6 мес';
+
+  @override
+  String get summaryTrendDown => '↓ за 6 мес';
+
+  @override
+  String get summaryQrTitle => 'Покажите QR врачу';
+
+  @override
+  String summaryQrBody(String time) {
+    return 'По ссылке откроется PDF-сводка. Ссылка действует до $time.';
+  }
+
+  @override
+  String get summaryQrRevoke => 'Отозвать ссылку';
+
+  @override
+  String get summaryQrRevoked => 'Ссылка отозвана';
+
+  @override
+  String get summaryQrUnavailable =>
+      'Ссылка доступна только при подключённом Supabase';
+
+  @override
+  String get summaryError => 'Не удалось подготовить сводку';
+
+  @override
+  String get summaryLabsSection => 'Результаты анализов';
+
+  @override
+  String get summaryMedsSection => 'Лекарства';
+
+  @override
+  String get summaryPlanSection => 'План профилактических осмотров';
+
+  @override
+  String get summaryVisitsSection => 'Журнал визитов';
+
+  @override
+  String get summaryColIndicator => 'Показатель';
+
+  @override
+  String get summaryColValue => 'Значение';
+
+  @override
+  String get summaryColRef => 'Референс';
+
+  @override
+  String get summaryColDate => 'Дата';
+
+  @override
+  String get summaryColStatus => 'Отметка';
+
+  @override
+  String get summaryColTrend => 'За 6 мес';
+
+  @override
+  String get summaryColMed => 'Лекарство';
+
+  @override
+  String get summaryColDosage => 'Дозировка';
+
+  @override
+  String get summaryColTimes => 'Время приёма';
+
+  @override
+  String get summaryColCourse => 'Курс';
+
+  @override
+  String get summaryColCheckup => 'Осмотр';
+
+  @override
+  String get summaryColLastVisit => 'Последний визит';
+
+  @override
+  String get summaryColNextDue => 'Срок';
+
+  @override
+  String get summaryTrendUpShort => '↑ рост';
+
+  @override
+  String get summaryTrendDownShort => '↓ снижение';
+
+  @override
+  String get summaryTrendStable => 'без изменений';
+
+  @override
+  String summaryCourseDay(int day, int total) {
+    return 'день $day из $total';
+  }
+
+  @override
+  String get summaryPermanent => 'постоянно';
+
+  @override
+  String get summaryEmptySection => 'Нет данных';
+
+  @override
+  String get summaryDisclaimer =>
+      'Сводка сформирована приложением по данным, которые ввёл пользователь. Не является медицинским заключением.';
+
+  @override
+  String summaryPage(int page, int total) {
+    return 'Стр. $page из $total';
+  }
 }

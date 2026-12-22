@@ -2,7 +2,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(29);
+select plan(33);
 
 -- Два пользователя; профили создаёт триггер.
 insert into auth.users (id, aud, role, email, raw_user_meta_data)
@@ -31,6 +31,9 @@ values (
 -- Файл в своей папке бакета.
 insert into storage.objects (bucket_id, name)
 values ('visit-files', '11111111-1111-4111-8111-111111111111/aaaaaaaa-0000-4000-8000-000000000001/x.pdf');
+-- Сводка для врача в своей папке.
+insert into storage.objects (bucket_id, name)
+values ('summaries', '11111111-1111-4111-8111-111111111111/s.pdf');
 insert into public.lab_reports (id, title, taken_at)
 values ('aaaaaaaa-0000-4000-8000-000000000002', 'ОАК', current_date);
 insert into public.lab_measurements (indicator_id, value, taken_at, report_id)
@@ -87,6 +90,15 @@ select throws_ok(
     values ('visit-files', '11111111-1111-4111-8111-111111111111/aaaaaaaa-0000-4000-8000-000000000001/evil.pdf')$$,
   '42501', null, 'B cannot upload into the folder of A'
 );
+select is(
+  (select count(*)::int from storage.objects where bucket_id = 'summaries'),
+  0, 'B does not see summaries of A'
+);
+select throws_ok(
+  $$insert into storage.objects (bucket_id, name)
+    values ('summaries', '11111111-1111-4111-8111-111111111111/evil.pdf')$$,
+  '42501', null, 'B cannot upload a summary into the folder of A'
+);
 
 update public.visits set conclusion = 'hacked';
 delete from public.medications;
@@ -132,6 +144,14 @@ select is(
 
 -- Удаление пользователя удаляет все его данные.
 reset role;
+select is(
+  (select public from storage.buckets where id = 'summaries'), false,
+  'summaries bucket is private'
+);
+select is(
+  (select count(*)::int from storage.objects where bucket_id = 'summaries'),
+  1, 'summary of A is stored'
+);
 delete from auth.users where id = '11111111-1111-4111-8111-111111111111';
 select is((select count(*)::int from public.visits), 0, 'visits are removed with the user');
 select is((select count(*)::int from public.lab_measurements), 0, 'measurements are removed with the user');

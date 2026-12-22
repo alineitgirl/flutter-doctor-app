@@ -509,5 +509,114 @@
   "reminderCheckupBody": "Откройте план осмотров, чтобы посмотреть подробности",
   "visitRemindNext": "Напомнить о повторном визите",
   "notificationsPermissionDenied": "Разрешите уведомления для приложения в настройках телефона",
-  "profileNotificationsBlocked": "Запрещены в настройках телефона"
+  "profileNotificationsBlocked": "Запрещены в настройках телефона",
+  "summaryHeading": "МЕДИЦИНСКАЯ СВОДКА",
+  "summaryPdfTitle": "Медицинская сводка",
+  "summaryGenerated": "Сформирована {date}",
+  "@summaryGenerated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryNoName": "Пациент",
+  "summaryIncludeLabs": "Результаты анализов",
+  "summaryIncludeMeds": "Лекарства",
+  "summaryIncludeVisits": "Журнал визитов",
+  "summarySharePdf": "Поделиться PDF",
+  "summaryShowQr": "Показать QR",
+  "summaryChecks": "Осмотры: {ok} из {total} в порядке",
+  "@summaryChecks": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryMedsLine": "Лекарства: {names}",
+  "@summaryMedsLine": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryLabLine": "{name}: {value} {unit}",
+  "@summaryLabLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTrendUp": "↑ за 6 мес",
+  "summaryTrendDown": "↓ за 6 мес",
+  "summaryQrTitle": "Покажите QR врачу",
+  "summaryQrBody": "По ссылке откроется PDF-сводка. Ссылка действует до {time}.",
+  "@summaryQrBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryQrRevoke": "Отозвать ссылку",
+  "summaryQrRevoked": "Ссылка отозвана",
+  "summaryQrUnavailable": "Ссылка доступна только при подключённом Supabase",
+  "summaryError": "Не удалось подготовить сводку",
+  "summaryLabsSection": "Результаты анализов",
+  "summaryMedsSection": "Лекарства",
+  "summaryPlanSection": "План профилактических осмотров",
+  "summaryVisitsSection": "Журнал визитов",
+  "summaryColIndicator": "Показатель",
+  "summaryColValue": "Значение",
+  "summaryColRef": "Референс",
+  "summaryColDate": "Дата",
+  "summaryColStatus": "Отметка",
+  "summaryColTrend": "За 6 мес",
+  "summaryColMed": "Лекарство",
+  "summaryColDosage": "Дозировка",
+  "summaryColTimes": "Время приёма",
+  "summaryColCourse": "Курс",
+  "summaryColCheckup": "Осмотр",
+  "summaryColLastVisit": "Последний визит",
+  "summaryColNextDue": "Срок",
+  "summaryTrendUpShort": "↑ рост",
+  "summaryTrendDownShort": "↓ снижение",
+  "summaryTrendStable": "без изменений",
+  "summaryCourseDay": "день {day} из {total}",
+  "@summaryCourseDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryPermanent": "постоянно",
+  "summaryEmptySection": "Нет данных",
+  "summaryDisclaimer": "Сводка сформирована приложением по данным, которые ввёл пользователь. Не является медицинским заключением.",
+  "summaryPage": "Стр. {page} из {total}",
+  "@summaryPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

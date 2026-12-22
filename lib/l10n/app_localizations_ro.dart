@@ -846,4 +846,155 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get profileNotificationsBlocked => 'Interzise în setările telefonului';
+
+  @override
+  String get summaryHeading => 'REZUMAT MEDICAL';
+
+  @override
+  String get summaryPdfTitle => 'Rezumat medical';
+
+  @override
+  String summaryGenerated(String date) {
+    return 'Generat la $date';
+  }
+
+  @override
+  String get summaryNoName => 'Pacient';
+
+  @override
+  String get summaryIncludeLabs => 'Rezultatele analizelor';
+
+  @override
+  String get summaryIncludeMeds => 'Medicamente';
+
+  @override
+  String get summaryIncludeVisits => 'Jurnalul vizitelor';
+
+  @override
+  String get summarySharePdf => 'Partajează PDF';
+
+  @override
+  String get summaryShowQr => 'Arată QR';
+
+  @override
+  String summaryChecks(int ok, int total) {
+    return 'Controale: $ok din $total în regulă';
+  }
+
+  @override
+  String summaryMedsLine(String names) {
+    return 'Medicamente: $names';
+  }
+
+  @override
+  String summaryLabLine(String name, String value, String unit) {
+    return '$name: $value $unit';
+  }
+
+  @override
+  String get summaryTrendUp => '↑ în 6 luni';
+
+  @override
+  String get summaryTrendDown => '↓ în 6 luni';
+
+  @override
+  String get summaryQrTitle => 'Arătați codul QR medicului';
+
+  @override
+  String summaryQrBody(String time) {
+    return 'Linkul deschide rezumatul PDF. Linkul este valabil până la $time.';
+  }
+
+  @override
+  String get summaryQrRevoke => 'Revocă linkul';
+
+  @override
+  String get summaryQrRevoked => 'Linkul a fost revocat';
+
+  @override
+  String get summaryQrUnavailable =>
+      'Linkul este disponibil doar cu Supabase conectat';
+
+  @override
+  String get summaryError => 'Nu s-a putut pregăti rezumatul';
+
+  @override
+  String get summaryLabsSection => 'Rezultatele analizelor';
+
+  @override
+  String get summaryMedsSection => 'Medicamente';
+
+  @override
+  String get summaryPlanSection => 'Planul controalelor preventive';
+
+  @override
+  String get summaryVisitsSection => 'Jurnalul vizitelor';
+
+  @override
+  String get summaryColIndicator => 'Indicator';
+
+  @override
+  String get summaryColValue => 'Valoare';
+
+  @override
+  String get summaryColRef => 'Referință';
+
+  @override
+  String get summaryColDate => 'Data';
+
+  @override
+  String get summaryColStatus => 'Marcaj';
+
+  @override
+  String get summaryColTrend => 'În 6 luni';
+
+  @override
+  String get summaryColMed => 'Medicament';
+
+  @override
+  String get summaryColDosage => 'Doză';
+
+  @override
+  String get summaryColTimes => 'Ora administrării';
+
+  @override
+  String get summaryColCourse => 'Cură';
+
+  @override
+  String get summaryColCheckup => 'Control';
+
+  @override
+  String get summaryColLastVisit => 'Ultima vizită';
+
+  @override
+  String get summaryColNextDue => 'Termen';
+
+  @override
+  String get summaryTrendUpShort => '↑ creștere';
+
+  @override
+  String get summaryTrendDownShort => '↓ scădere';
+
+  @override
+  String get summaryTrendStable => 'fără schimbări';
+
+  @override
+  String summaryCourseDay(int day, int total) {
+    return 'ziua $day din $total';
+  }
+
+  @override
+  String get summaryPermanent => 'permanent';
+
+  @override
+  String get summaryEmptySection => 'Nu există date';
+
+  @override
+  String get summaryDisclaimer =>
+      'Rezumatul este generat de aplicație pe baza datelor introduse de utilizator. Nu reprezintă o concluzie medicală.';
+
+  @override
+  String summaryPage(int page, int total) {
+    return 'Pag. $page din $total';
+  }
 }

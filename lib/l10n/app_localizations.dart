@@ -1362,6 +1362,276 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Запрещены в настройках телефона'**
   String get profileNotificationsBlocked;
+
+  /// No description provided for @summaryHeading.
+  ///
+  /// In ru, this message translates to:
+  /// **'МЕДИЦИНСКАЯ СВОДКА'**
+  String get summaryHeading;
+
+  /// No description provided for @summaryPdfTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Медицинская сводка'**
+  String get summaryPdfTitle;
+
+  /// No description provided for @summaryGenerated.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сформирована {date}'**
+  String summaryGenerated(String date);
+
+  /// No description provided for @summaryNoName.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пациент'**
+  String get summaryNoName;
+
+  /// No description provided for @summaryIncludeLabs.
+  ///
+  /// In ru, this message translates to:
+  /// **'Результаты анализов'**
+  String get summaryIncludeLabs;
+
+  /// No description provided for @summaryIncludeMeds.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лекарства'**
+  String get summaryIncludeMeds;
+
+  /// No description provided for @summaryIncludeVisits.
+  ///
+  /// In ru, this message translates to:
+  /// **'Журнал визитов'**
+  String get summaryIncludeVisits;
+
+  /// No description provided for @summarySharePdf.
+  ///
+  /// In ru, this message translates to:
+  /// **'Поделиться PDF'**
+  String get summarySharePdf;
+
+  /// No description provided for @summaryShowQr.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показать QR'**
+  String get summaryShowQr;
+
+  /// No description provided for @summaryChecks.
+  ///
+  /// In ru, this message translates to:
+  /// **'Осмотры: {ok} из {total} в порядке'**
+  String summaryChecks(int ok, int total);
+
+  /// No description provided for @summaryMedsLine.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лекарства: {names}'**
+  String summaryMedsLine(String names);
+
+  /// No description provided for @summaryLabLine.
+  ///
+  /// In ru, this message translates to:
+  /// **'{name}: {value} {unit}'**
+  String summaryLabLine(String name, String value, String unit);
+
+  /// No description provided for @summaryTrendUp.
+  ///
+  /// In ru, this message translates to:
+  /// **'↑ за 6 мес'**
+  String get summaryTrendUp;
+
+  /// No description provided for @summaryTrendDown.
+  ///
+  /// In ru, this message translates to:
+  /// **'↓ за 6 мес'**
+  String get summaryTrendDown;
+
+  /// No description provided for @summaryQrTitle.
+  ///
+  /// In ru, this message translates to:
+  /// **'Покажите QR врачу'**
+  String get summaryQrTitle;
+
+  /// No description provided for @summaryQrBody.
+  ///
+  /// In ru, this message translates to:
+  /// **'По ссылке откроется PDF-сводка. Ссылка действует до {time}.'**
+  String summaryQrBody(String time);
+
+  /// No description provided for @summaryQrRevoke.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отозвать ссылку'**
+  String get summaryQrRevoke;
+
+  /// No description provided for @summaryQrRevoked.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ссылка отозвана'**
+  String get summaryQrRevoked;
+
+  /// No description provided for @summaryQrUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ссылка доступна только при подключённом Supabase'**
+  String get summaryQrUnavailable;
+
+  /// No description provided for @summaryError.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось подготовить сводку'**
+  String get summaryError;
+
+  /// No description provided for @summaryLabsSection.
+  ///
+  /// In ru, this message translates to:
+  /// **'Результаты анализов'**
+  String get summaryLabsSection;
+
+  /// No description provided for @summaryMedsSection.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лекарства'**
+  String get summaryMedsSection;
+
+  /// No description provided for @summaryPlanSection.
+  ///
+  /// In ru, this message translates to:
+  /// **'План профилактических осмотров'**
+  String get summaryPlanSection;
+
+  /// No description provided for @summaryVisitsSection.
+  ///
+  /// In ru, this message translates to:
+  /// **'Журнал визитов'**
+  String get summaryVisitsSection;
+
+  /// No description provided for @summaryColIndicator.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показатель'**
+  String get summaryColIndicator;
+
+  /// No description provided for @summaryColValue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Значение'**
+  String get summaryColValue;
+
+  /// No description provided for @summaryColRef.
+  ///
+  /// In ru, this message translates to:
+  /// **'Референс'**
+  String get summaryColRef;
+
+  /// No description provided for @summaryColDate.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дата'**
+  String get summaryColDate;
+
+  /// No description provided for @summaryColStatus.
+  ///
+  /// In ru, this message translates to:
+  /// **'Отметка'**
+  String get summaryColStatus;
+
+  /// No description provided for @summaryColTrend.
+  ///
+  /// In ru, this message translates to:
+  /// **'За 6 мес'**
+  String get summaryColTrend;
+
+  /// No description provided for @summaryColMed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Лекарство'**
+  String get summaryColMed;
+
+  /// No description provided for @summaryColDosage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Дозировка'**
+  String get summaryColDosage;
+
+  /// No description provided for @summaryColTimes.
+  ///
+  /// In ru, this message translates to:
+  /// **'Время приёма'**
+  String get summaryColTimes;
+
+  /// No description provided for @summaryColCourse.
+  ///
+  /// In ru, this message translates to:
+  /// **'Курс'**
+  String get summaryColCourse;
+
+  /// No description provided for @summaryColCheckup.
+  ///
+  /// In ru, this message translates to:
+  /// **'Осмотр'**
+  String get summaryColCheckup;
+
+  /// No description provided for @summaryColLastVisit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Последний визит'**
+  String get summaryColLastVisit;
+
+  /// No description provided for @summaryColNextDue.
+  ///
+  /// In ru, this message translates to:
+  /// **'Срок'**
+  String get summaryColNextDue;
+
+  /// No description provided for @summaryTrendUpShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'↑ рост'**
+  String get summaryTrendUpShort;
+
+  /// No description provided for @summaryTrendDownShort.
+  ///
+  /// In ru, this message translates to:
+  /// **'↓ снижение'**
+  String get summaryTrendDownShort;
+
+  /// No description provided for @summaryTrendStable.
+  ///
+  /// In ru, this message translates to:
+  /// **'без изменений'**
+  String get summaryTrendStable;
+
+  /// No description provided for @summaryCourseDay.
+  ///
+  /// In ru, this message translates to:
+  /// **'день {day} из {total}'**
+  String summaryCourseDay(int day, int total);
+
+  /// No description provided for @summaryPermanent.
+  ///
+  /// In ru, this message translates to:
+  /// **'постоянно'**
+  String get summaryPermanent;
+
+  /// No description provided for @summaryEmptySection.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет данных'**
+  String get summaryEmptySection;
+
+  /// No description provided for @summaryDisclaimer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сводка сформирована приложением по данным, которые ввёл пользователь. Не является медицинским заключением.'**
+  String get summaryDisclaimer;
+
+  /// No description provided for @summaryPage.
+  ///
+  /// In ru, this message translates to:
+  /// **'Стр. {page} из {total}'**
+  String summaryPage(int page, int total);
 }
 
 class _AppLocalizationsDelegate
